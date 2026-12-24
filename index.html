@@ -1,156 +1,732 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Midnight Library · My Collection</title><style>
-:root{--bg:#f8f5fb;--panel:#fff;--ink:#30253d;--sub:#786d83;--purple:#7957a1;--light:#ede3f5;--border:#e6dfec;--accent:#dbb6ce;--green:#2c775d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,'Segoe UI',sans-serif;direction:rtl}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1320px;margin:auto;padding:28px 26px 80px}.hero{background:linear-gradient(115deg,#e8d9ed,#f6e9ee 70%,#f9f3ed);padding:33px;border-radius:24px;display:flex;justify-content:space-between;gap:20px;align-items:center}.eyebrow{font-size:12px;font-weight:700;letter-spacing:1.7px;color:#745389}h1{font-size:36px;margin:10px 0 8px}p{color:var(--sub);line-height:1.55}.flower{font-size:72px}.disclaimer{margin:20px 0;padding:12px 17px;background:#fff8e8;border:1px solid #f1e1b8;border-radius:12px;font-size:14px;color:#765d2d}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:19px}.stat b{display:block;font-size:29px;margin-top:5px}.stat small{color:var(--sub)}.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 12px}.field{padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:white;color:var(--ink);min-width:145px}#search{flex:2;min-width:220px}.btn{border:1px solid var(--border);background:white;border-radius:12px;padding:11px 16px;color:var(--ink);font-weight:600}.btn.primary{background:var(--purple);border-color:var(--purple);color:white}.btn.active{border-color:var(--purple);background:var(--light);color:var(--purple)}.muted{font-size:13px;color:var(--sub)}.shelf{border:1px solid var(--border);background:white;border-radius:20px;margin:17px 0;overflow:hidden}.shelfhead{padding:19px 22px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.shelfhead h2{font-size:21px;margin:0}.shelfhead small{color:var(--sub)}.bookgrid{padding:14px 20px 25px;display:grid;grid-template-columns:repeat(auto-fill,minmax(147px,1fr));gap:12px}.bookcard{border:1px solid var(--border);border-radius:13px;padding:15px 11px;min-height:160px;background:linear-gradient(145deg,#faf6fc,#fff);display:flex;flex-direction:column;gap:8px;justify-content:space-between}.bookcard:hover{border-color:#bba2ce}.bookcard h3{font-size:15px;line-height:1.35;margin:0;overflow-wrap:anywhere}.bookcard .author{font-size:12px;color:var(--sub);line-height:1.4}.pill{font-size:11px;background:#f0e8f6;color:#62427e;padding:5px 8px;border-radius:15px;align-self:start}.bookfooter{display:flex;justify-content:space-between;gap:5px;align-items:center}.tiny{background:none;border:0;color:var(--purple);font-size:12px;font-weight:bold;padding:5px}.empty{padding:35px;text-align:center;color:var(--sub)}.listmode{display:block}.listmode .bookcard{min-height:0;border-radius:0;border-width:0 0 1px;padding:13px 8px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) 115px 55px;align-items:center}.listmode .bookfooter{justify-content:flex-end}.listmode .bookcard h3{font-size:14px}.listmode .bookcard .pill{justify-self:start}.missing{margin:6px 22px 20px;background:#fff7ec;border-radius:12px;padding:11px 13px;color:#735c2f;font-size:13px}.modalbg{position:fixed;inset:0;background:#21152a8c;display:none;align-items:center;justify-content:center;padding:18px;z-index:9}.modalbg.show{display:flex}.modal{background:white;border-radius:22px;padding:25px;width:min(520px,100%);max-height:90vh;overflow:auto}.modal h2{margin-top:0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgrid label{font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:6px}.formgrid label.wide{grid-column:1/-1}.formgrid input,.formgrid select{width:100%;padding:11px;border:1px solid var(--border);border-radius:10px}.actions{display:flex;gap:9px;justify-content:flex-end;margin-top:20px}.danger{color:#ad3d54}.note{font-size:12px;color:var(--sub)}@media(max-width:650px){.shell{padding:14px 12px 60px}.hero{padding:22px}.flower{display:none}h1{font-size:26px}.stats{grid-template-columns:repeat(2,1fr)}.stat b{font-size:24px}.bookgrid{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:9px}.shelfhead{padding:17px 12px 7px}.bookcard{padding:12px 9px}.listmode .bookcard{grid-template-columns:1.5fr 1fr 45px}.listmode .pill{display:none}.toolbar>*{flex:1}.formgrid{grid-template-columns:1fr}.formgrid label.wide{grid-column:auto}}
-</style><meta name="theme-color" content="#0b1113"><link rel="manifest" href="./manifest.json"><link rel="icon" type="image/x-icon" href="./favicon.ico?v=2.0"><link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=2.0"><link rel="apple-touch-icon" href="./icon-192.png?v=2.0"><style>
-.syncbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0;padding:12px;background:#fff;border-radius:15px;border:1px solid #e7ddec}.syncbutton{border:0;border-radius:11px;padding:10px 14px;color:white;background:#d97706;font-weight:800;cursor:pointer}.syncbutton.ok{background:#15803d}.syncbutton.busy{background:#2563eb}.syncbutton.error{background:#b91c1c}.syncinfo{font-size:13px;color:#655a6b}.syncoverlay{position:fixed;inset:0;background:#0009;z-index:1000;display:none;align-items:center;justify-content:center;padding:15px}.syncoverlay.show{display:flex}.syncpanel{background:#fff;color:#291c36;width:min(560px,100%);max-height:90vh;overflow:auto;padding:20px;border-radius:20px;box-shadow:0 16px 60px #0003;direction:rtl}.syncpanel input,.syncpanel textarea{width:100%;border:1px solid #d9cadf;border-radius:9px;padding:10px;margin:6px 0 12px;direction:ltr}.syncpanel button{border:1px solid #d9cadf;border-radius:10px;padding:10px;cursor:pointer;background:#f7f2fa}.syncpanel .primary{background:#80669b;color:#fff}.syncrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.syncpanel a{color:#694b92}.syncpanel small{display:block;color:#665b6c;line-height:1.6}.syncwarn{color:#9a3412;font-size:12px}.synclog{white-space:pre-wrap;font-size:13px;line-height:1.5;min-height:18px}
-</style>
-<style id="dark-academia-v15">
-:root{color-scheme:dark;--bg:#0b1215;--panel:#142021;--ink:#e8e8db;--sub:#acb8b0;--purple:#417f73;--light:#203834;--border:#354b49;--accent:#729c89;--green:#60aa8a;--navy:#182b40}
-body{background:radial-gradient(ellipse at 100% 0%,#142c34 0%,#0b1215 52%,#0b1416 100%);color:var(--ink)}
-.hero{background:linear-gradient(117deg,#152b2a 0%,#142b37 55%,#101c28 100%);border:1px solid #395952;box-shadow:0 10px 35px #030a0c55}
-.eyebrow{color:#b3cfbd}.hero p{color:#b9c9bf}.flower{filter:drop-shadow(0 2px 9px #0005)}
-p,.note,.muted{color:var(--sub)}
-.stat,.shelf,.modal,.syncbar,.syncpanel{background:#142021!important;border-color:#354b49!important;color:var(--ink)!important}
-.stat b,.shelf h2,.modal h2,.syncpanel h2{color:#edf1e4}
-.bookcard{background:linear-gradient(148deg,#1c3030,#17252a 75%);border-color:#385451;color:#e6eae2}
-.bookcard:hover{border-color:#6aa28b}
-.bookcard .author,.shelfhead small{color:#a8bcb6}
-.pill{background:#29443b;color:#d2e8d5}
-.field,.formgrid input,.formgrid select,.syncpanel input,.syncpanel textarea{background:#0e1b1e!important;border-color:#3d5a57!important;color:#f2f3e8!important}
-.field::placeholder,.formgrid input::placeholder,.syncpanel input::placeholder{color:#91a89f}
-.btn,.syncpanel button{background:#1e3030!important;border:1px solid #49645e!important;color:#ecf1e5!important}
-.btn.primary,.syncpanel button.primary,.syncpanel .primary{background:#286b62!important;border-color:#438d7f!important;color:#fff!important}
-.btn.active{background:#243e48!important;border-color:#5c96a0!important;color:#c5e5e9!important}
-.btn:hover,.syncpanel button:hover{border-color:#85bba3!important}
-.tiny{color:#9fcbb6}.danger{color:#f5a4a4}
-.disclaimer{background:#172b2b;border-color:#486a60;color:#d4e4d5}
-.missing{background:#223630;color:#dce6c6;border:1px solid #47634e}
-.modalbg{background:#010a0bc9}.syncoverlay{background:#010909cb}
-.syncbar{box-shadow:0 4px 25px #0004}.syncbutton{background:#355b62!important;color:#eef6f2!important;border:1px solid #6d9999!important}
-.syncbutton.ok{background:#276749!important;border-color:#72b991!important}.syncbutton.busy{background:#285980!important;border-color:#6b9aca!important}.syncbutton.error{background:#873d44!important;border-color:#e08a90!important}
-.syncinfo,.syncpanel small{color:#b2c8c0!important}
-.syncpanel a{color:#a4e0d6!important}.syncpanel hr{border:0;border-top:1px solid #39524d}
-.syncwarn{color:#e4c08c}.synclog{color:#c9e2d7}
-.sync-auth-link{display:none;padding:11px 14px;margin:9px 0;background:#223f45;border:1px solid #638d8b;border-radius:10px;color:#d1f3ed!important;font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
-.sync-auth-link.visible{display:block}
-.synchelper{color:#b3c9bc;font-size:12px;line-height:1.6}
-#syncButton:focus-visible,.btn:focus-visible,.syncpanel button:focus-visible{outline:2px solid #9fdbc4;outline-offset:2px}
-</style>
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Midnight Library · Personal Book Dashboard</title>
+  <meta name="theme-color" content="#0b1213">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/x-icon" href="./favicon.ico?v=2.1">
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=2.1">
+  <link rel="apple-touch-icon" href="./icon-192.png?v=2.1">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+    :root{
+      --bg:#081012;
+      --bg-2:#0d1618;
+      --panel:#101b1d;
+      --panel-2:#132124;
+      --panel-3:#18292d;
+      --line:#876a3c;
+      --line-soft:rgba(198,166,117,.35);
+      --ink:#efe6d3;
+      --sub:#aab7b1;
+      --muted:#7f8c87;
+      --accent:#c6a775;
+      --accent-2:#8caea2;
+      --button:#1b2a31;
+      --button-hover:#243943;
+      --button-active:#476c79;
+      --danger:#cc7a7a;
+      --shadow:0 18px 60px rgba(0,0,0,.35);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(ellipse at top left, rgba(28,60,57,.55), transparent 36%),
+        radial-gradient(ellipse at top right, rgba(22,41,54,.65), transparent 37%),
+        linear-gradient(180deg, #081012, #0a1214 36%, #081012 100%);
+      text-align:left;
+      direction:ltr;
+    }
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    a{color:inherit}
+    .shell{max-width:1380px;margin:0 auto;padding:10px 8px 72px}
+    .topbar{
+      display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+      padding:12px 18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg, rgba(18,29,31,.96), rgba(14,24,26,.92));
+      box-shadow:var(--shadow);margin-bottom:24px;
+    }
+    .brand{display:flex;align-items:center;gap:14px;min-width:280px}
+    .brand-icon{width:56px;height:56px;border-radius:50%;border:1px solid rgba(198,166,117,.45);display:grid;place-items:center;background:radial-gradient(circle at 30% 30%, rgba(198,166,117,.12), rgba(17,31,34,.9));overflow:hidden;flex:0 0 auto}
+    .brand-icon img{width:34px;height:34px;object-fit:contain;opacity:.95}
+    .brand-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:2.05rem;line-height:1;color:#f5ead3;margin:0}
+    .brand-sub{margin-top:4px;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#d7c39d;opacity:.92}
+    .nav-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+    .top-btn{
+      border:1px solid rgba(118,148,158,.35);background:linear-gradient(180deg, rgba(22,35,50,.95), rgba(17,28,38,.92));
+      color:#f0ece1;padding:14px 22px;border-radius:12px;min-height:52px;transition:.18s ease;box-shadow:inset 0 0 0 1px rgba(255,255,255,.02)
+    }
+    .top-btn:hover{background:linear-gradient(180deg, rgba(30,47,66,.98), rgba(22,36,49,.96));border-color:rgba(147,176,186,.55)}
+    .top-btn.active{background:linear-gradient(180deg, #5d7d85, #496973);color:#fff;border-color:#8cb0b9}
+    .top-btn.outline-gold{border-color:var(--line);}
+    .status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#61c27c;margin-left:8px;vertical-align:middle}
+    .hero{
+      position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--line);
+      min-height:420px;box-shadow:var(--shadow);margin-bottom:20px;
+      background:
+        linear-gradient(90deg, rgba(6,12,15,.92) 0%, rgba(8,17,22,.78) 34%, rgba(8,16,20,.40) 58%, rgba(8,16,20,.54) 100%),
+        url('./hero-library.png') center/cover no-repeat;
+      display:grid;grid-template-columns:minmax(0,1.35fr) 420px;gap:24px;padding:32px;
+    }
+    .hero::after{content:'';position:absolute;inset:auto 0 0 0;height:4px;background:linear-gradient(90deg, transparent 0%, rgba(198,166,117,.85) 18%, rgba(198,166,117,.6) 52%, transparent 100%);opacity:.9}
+    .hero-left{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;max-width:720px}
+    .hero-kicker{font-size:.86rem;letter-spacing:.42em;text-transform:uppercase;color:#e3d2a7;margin-bottom:20px}
+    .hero-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:4.6rem;line-height:.96;margin:0 0 12px;color:#f6ead1;font-weight:600}
+    .hero-copy{font-size:1.07rem;color:#d8ddd7;max-width:620px;margin:0 0 24px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .hero-btn,.btn{
+      border:1px solid rgba(198,166,117,.25);background:rgba(18,31,40,.55);backdrop-filter:blur(6px);color:#f5f0e5;
+      border-radius:14px;padding:14px 20px;min-height:52px;transition:.18s ease
+    }
+    .hero-btn:hover,.btn:hover{background:rgba(29,48,59,.72);border-color:rgba(198,166,117,.65)}
+    .btn.primary,.hero-btn.primary{background:linear-gradient(180deg, rgba(92,119,130,.95), rgba(70,96,109,.92));border-color:#a1c0c7;color:#fff}
+    .hero-right{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-content:center}
+    .hero-stat{background:rgba(17,29,35,.68);backdrop-filter:blur(7px);border:1px solid rgba(112,150,161,.22);border-radius:16px;padding:24px 22px;min-height:120px}
+    .hero-stat b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:2.3rem;line-height:1;color:#f6ead1;margin-bottom:8px}
+    .hero-stat span{color:#d6dbd5;font-size:1.04rem}
 
-<style id="midnight-archive-reimagined-v2">
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Heebo:wght@400;500;600;700&display=swap');
-:root{color-scheme:dark;--bg:#080d0e!important;--panel:#10191a!important;--ink:#e8e2d5!important;--sub:#a3aba5!important;--purple:#c5a66c!important;--light:#1a2828!important;--border:#2c4541!important;--accent:#c6a775!important;--green:#7aafa2!important;--navy:#142636!important}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:'Heebo','DM Sans',system-ui,sans-serif!important;background:radial-gradient(ellipse at 20% 0%,#17332f 0,transparent 39%),radial-gradient(ellipse at 91% 15%,#152633 0,transparent 44%),#080d0e!important;color:#e8e2d5!important;line-height:1.55;min-height:100vh}
-body:before{content:'';position:fixed;pointer-events:none;inset:0;z-index:-1;opacity:.16;background-image:repeating-linear-gradient(90deg,transparent,transparent 80px,#c8ab7322 81px,transparent 82px)}
-.shell{max-width:1370px!important;padding:20px clamp(14px,4vw,60px) 95px!important}.shell:before{content:'THE MIDNIGHT LIBRARY  /  CATALOGUE  /  PERSONAL COLLECTION';display:block;padding:5px 0 17px;text-align:center;font:500 10px 'DM Sans',sans-serif;letter-spacing:.24em;color:#aa9d7f;direction:ltr;border-bottom:1px solid #48605266;margin-bottom:20px}
-.hero{position:relative;min-height:345px;overflow:hidden!important;display:flex!important;align-items:center;justify-content:space-between!important;gap:22px;padding:clamp(28px,5vw,60px)!important;background:linear-gradient(112deg,#101b1c 0%,#132b29 51%,#101c2a 100%)!important;border:1px solid #6b6b4f88!important;border-radius:8px!important;box-shadow:0 22px 60px #0007!important}
-.hero:before,.hero:after{content:'';position:absolute;pointer-events:none;inset:10px;border:1px solid #ac966348}.hero:after{inset:16px;border:1px solid #ac966322}.hero-intro{position:relative;z-index:2;max-width:740px}.eyebrow{font-family:'DM Sans',sans-serif;letter-spacing:.27em!important;color:#d1ba83!important;font-size:11px!important;direction:ltr;text-align:right}.spark{padding:0 9px;color:#caa96d}.ornament{color:#aa8e60;font-size:18px;margin:13px 0 -9px}.hero h1{margin:8px 0 15px!important;line-height:1.1}.title-en{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:.015em;font-size:clamp(48px,6vw,84px);display:block;color:#f4ead2;text-shadow:0 8px 25px #0006;direction:ltr;text-align:right}.title-he{font-family:'Heebo',sans-serif;font-size:clamp(17px,2vw,22px);letter-spacing:.04em;color:#c5bcaa;display:block;margin-top:10px;font-weight:400}.hero p{color:#c6c9be!important;font-size:14px;max-width:570px}.hero-hr{color:#ba9b62}.hero-meta{display:flex;gap:15px;align-items:center;color:#9f9985;font-size:10px;font-family:'DM Sans',sans-serif;direction:ltr;letter-spacing:.19em;margin-top:27px}.hero-meta span:nth-child(even){color:#c3a777}
-.hero-art{flex:0 0 230px;display:flex;justify-content:center;align-items:center}.arch{width:200px;height:245px;position:relative;border:2px solid #b39b68;border-radius:110px 110px 5px 5px;background:radial-gradient(circle at 50% 25%,#42534a77,#101b1c 77%);box-shadow:inset 0 0 0 8px #0b1719,inset 0 0 0 9px #a1895566,0 10px 50px #0009}.arch-top{text-align:center;padding-top:38px;color:#cfb47b;font-size:31px}.arch-books{height:88px;margin:12px 20px 0;display:flex;align-items:flex-end;justify-content:center;gap:3px;color:#927150;font-size:55px}.arch-books i{color:#647c70;font-style:normal}.arch-books b{color:#95624a;font-weight:400}.arch-books span{color:#9b905d}.arch-books em{color:#425d65;font-style:normal}.arch-shelf{height:8px;background:#b08c58;border-radius:3px;margin:0 16px;box-shadow:0 5px 0 #5d513e}.arch-caption{font:9px 'DM Sans',sans-serif;color:#b6a477;letter-spacing:2px;text-align:center;margin-top:13px}
-.disclaimer{display:flex;align-items:center;gap:10px;background:#111e20!important;border:1px solid #354b47!important;border-radius:5px!important;color:#b9c4b7!important;font-size:12px;margin:16px 0!important;padding:12px 16px!important}.disclaimer strong{color:#d5bf92}.note-symbol{font-size:21px;color:#c2a673}
-.section-kicker{font:600 10px 'DM Sans',sans-serif;color:#bfa777;direction:ltr;letter-spacing:.23em;text-align:center;margin:24px auto 11px}.stats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;margin:0 0 24px!important}.stat{position:relative;text-align:center;background:linear-gradient(148deg,#152322,#101819)!important;border:1px solid #344842!important;border-radius:5px!important;padding:20px 12px!important;box-shadow:inset 0 2px 0 #bb9d6133!important}.stat:before{content:'✧';display:block;color:#c5a772;font-size:15px;margin-bottom:4px}.stat small{color:#afb7aa!important;letter-spacing:.04em;font-size:12px}.stat b{display:block;color:#e8dbc2!important;font-family:'Cormorant Garamond',Georgia,serif;font-size:43px!important;font-weight:600!important;line-height:1.4}
-.collection-heading{text-align:center;margin:42px 0 20px}.collection-heading .section-kicker{margin:0 0 5px}.collection-heading h2{font:600 clamp(35px,4vw,56px) 'Cormorant Garamond',serif;margin:3px 0;color:#eee3ca}.collection-heading h2 span{font-size:18px;color:#c4a46b}.collection-heading p{font-size:13px;color:#aab4ac;margin:0}
-.toolbar{display:flex!important;gap:10px!important;flex-wrap:wrap;margin:11px 0!important}.searchbar{padding:15px;border:1px solid #314841;background:#111c1e;border-radius:5px}.field,.formgrid input,.formgrid select,.syncpanel input,.syncpanel textarea{background:#0b1416!important;color:#f0eadc!important;border:1px solid #476058!important;border-radius:4px!important;min-height:44px}.field:focus,.formgrid input:focus,.formgrid select:focus{outline:1px solid #bda16e!important;border-color:#bda16e!important}#search{flex:2 1 350px!important}.searchbar select{flex:1 1 150px;min-width:130px}.toolbar .btn,.btn{background:#192829!important;border:1px solid #426055!important;color:#dedfd2!important;border-radius:4px!important;font-size:12px;font-weight:700;letter-spacing:.015em;padding:11px 15px!important}.btn.primary{background:linear-gradient(135deg,#a78a59,#c0a56e)!important;color:#10191a!important;border-color:#c4a66a!important}.btn.active{background:#28423b!important;border-color:#c6a975!important;color:#f1e6ce!important}.btn:hover,.tiny:hover{border-color:#c6a975!important;color:#f3e6cb!important}.btn.primary:hover{color:#10191a!important}
-#showing{text-align:center;letter-spacing:.04em;font-size:12px;padding:10px 0;color:#a5b4ac!important}.shelf{position:relative;background:linear-gradient(175deg,#101b1d,#111c1b)!important;border:1px solid #385148!important;border-radius:6px!important;padding:21px!important;margin:22px 0!important;box-shadow:0 16px 36px #0005!important}.shelf:before{content:'';position:absolute;inset:7px;pointer-events:none;border:1px solid #9c87551c}.shelfhead{padding:0 0 16px;border-bottom:1px solid #766d4b66!important}.shelfhead h2{font:600 clamp(27px,3vw,39px) 'Cormorant Garamond','Heebo',serif!important;color:#e8dbbf!important;margin:0}.shelfhead h2:after{content:'   ✦';color:#bca470;font-size:15px}.shelfhead small{color:#a8b4ab!important}.bookgrid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(195px,1fr))!important;gap:14px!important;padding-top:21px}.bookcard{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:195px;background:linear-gradient(140deg,#1a2c2b 0%,#172629 64%,#111d24 100%)!important;border:1px solid #43544c!important;border-radius:4px!important;padding:19px 17px 13px!important;box-shadow:inset 3px 0 #b499655b,0 6px 20px #0004;transition:transform .15s,border-color .15s}.bookcard:before{content:'✦';position:absolute;top:10px;left:12px;color:#c4a36c;font-size:12px;opacity:.7}.bookcard:hover{transform:translateY(-3px);border-color:#baa06f!important}.bookcard h3{font:600 22px/1.12 'Cormorant Garamond','Heebo',serif!important;color:#f3e9d6!important;overflow-wrap:anywhere;margin:15px 0 10px!important}.bookcard .author{font:400 12px/1.4 'DM Sans','Heebo',sans-serif!important;color:#bbc5b6!important}.pill{background:#283f37!important;color:#cbd9c9!important;border:1px solid #536e5b!important;border-radius:3px!important;font-size:10px!important}.bookfooter{border-top:1px solid #9d8e6155!important;margin-top:17px;padding-top:11px}.tiny{background:transparent!important;border:1px solid #506458!important;border-radius:3px!important;padding:5px 9px!important;color:#c3b18b!important;font-size:11px!important}.bookgrid.listmode{grid-template-columns:1fr!important}.listmode .bookcard{min-height:unset!important;flex-direction:row;align-items:center;gap:10px;padding:12px 18px!important}.listmode .bookcard h3{margin:0 0 4px!important;font-size:23px!important}.listmode .bookfooter{min-width:130px;margin:0;border:0!important}
-.syncbar{display:flex;justify-content:space-between;gap:14px;background:#101d1d!important;border:1px solid #38534c!important;border-radius:4px!important;padding:12px 16px!important;margin:17px 0!important}.syncbutton{background:#29473f!important;border:1px solid #557767!important;color:#e6eadb!important;font:700 12px 'Heebo',sans-serif!important;letter-spacing:.035em;border-radius:3px!important;padding:11px 14px!important}.syncbutton.ok{background:#22664e!important;border-color:#74b68b!important}.syncbutton.busy{background:#264f72!important;border-color:#7398b2!important}.syncbutton.error{background:#743b43!important;border-color:#bf7777!important}.syncbutton.pending{background:#574b30!important;border-color:#9b8657!important}.syncinfo{color:#a6b7ab!important;font-size:12px}.modal,.syncpanel{background:#142022!important;border:1px solid #766848!important;border-radius:6px!important;color:#e9e3d7!important;box-shadow:0 28px 75px #000b!important}.modal h2,.syncpanel h2{color:#ebdec3;font:600 31px 'Cormorant Garamond','Heebo',serif}.modalbg,.syncoverlay{background:#040909d9!important}.syncpanel button{border-radius:4px!important}.missing{background:#1b2c29!important;border:1px solid #756c47!important;color:#ddcb9b!important;border-radius:3px!important}.note{color:#95a99e!important;font-size:11px!important;text-align:center;margin-top:24px}
-@media(max-width:850px){.hero-art{display:none}.hero{min-height:265px!important}.title-en{font-size:clamp(46px,10vw,65px)}.stats{grid-template-columns:repeat(2,1fr)!important}.bookgrid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))!important}.bookcard{min-height:173px}.hero-meta{flex-wrap:wrap}}
-@media(max-width:520px){.shell{padding:10px 13px 60px!important}.shell:before{font-size:8px;letter-spacing:.12em}.hero{padding:34px 24px!important}.eyebrow{font-size:9px!important;letter-spacing:.12em!important}.title-en{font-size:48px}.hero p{font-size:12px}.hero-meta{gap:8px;font-size:8px}.stats{gap:9px!important}.stat{padding:13px 7px!important}.stat b{font-size:36px!important}.toolbar{gap:7px!important}.toolbar .btn{flex:1 1 auto}.searchbar{padding:10px}.searchbar .field{width:100%;flex:1 1 100%!important}.shelf{padding:14px!important}.bookgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.bookcard{padding:13px 10px!important;min-height:174px}.bookcard h3{font-size:18px!important}.bookcard .author{font-size:10px!important}.bookfooter{flex-wrap:wrap}.syncbar{align-items:flex-start;flex-direction:column}.listmode .bookcard{flex-direction:column;align-items:flex-start}}
-</style></head><body><main class="shell"><header class="hero">
-<div class="hero-intro"><div class="eyebrow">THE MIDNIGHT LIBRARY <span class="spark">✦</span> A PRIVATE COLLECTION</div>
-<div class="ornament">✦ &nbsp; ✧ &nbsp; ✦</div><h1><span class="title-en">The Midnight Library</span><span class="title-he">הספרייה הפרטית שלי</span></h1>
-<p>A place for every story you keep. <span class="hero-hr">—</span> ספרים, מנגה, מדפים וסיפורים שנשארים איתך.</p>
-<div class="hero-meta"><span>EST. 2026</span><span>✧</span><span>PERSONAL ARCHIVE</span><span>✧</span><span>VOLUME I</span></div></div>
-<div class="hero-art" aria-hidden="true"><div class="arch"><div class="arch-top">✦</div><div class="arch-books">▰<i>▥</i><b>▣</b><span>▯</span><em>▥</em></div><div class="arch-shelf"></div><div class="arch-caption">LIBRARY · 001</div></div></div>
-</header><div class="disclaimer"><span class="note-symbol">✧</span><span> הארכיון האישי שלך נשמר בדפדפן ומסתנכרן ל־Dropbox לאחר חיבור. בכניסה הראשונה יש לייבא את קובץ הספרים הפרטי — <strong>לא להעלות אותו ל־GitHub</strong>.</span></div><div class="syncbar"><button type="button" id="syncButton" class="syncbutton" onclick="openSyncPanel()">☁ DROPBOX · מנותק</button><span id="syncInfo" class="syncinfo">השמירה המקומית פעילה</span></div><div class="section-kicker">✦ &nbsp; CATALOG OVERVIEW &nbsp; ✦</div><section class="stats"><div class="stat"><small>ספרים וכרכים</small><b id="statBooks"></b></div><div class="stat"><small>מדפים</small><b id="statShelves"></b></div><div class="stat"><small>כרכי מנגה / מנהווה</small><b id="statManga"></b></div><div class="stat"><small>סיימתי לקרוא</small><b id="statRead"></b></div></section><div class="collection-heading"><div><div class="section-kicker">THE COLLECTION</div><h2>Browse the Stacks <span>✦</span></h2><p>סיירי במדפים, חפשי ספרים וגלי אילו כרכים עדיין חסרים.</p></div></div><div class="toolbar searchbar"><input class="field" id="search" placeholder="🔎 חיפוש לפי שם ספר, סופר/ת או סדרה..." oninput="render()"><select class="field" id="filterShelf" onchange="render()"><option value="">כל המדפים</option></select><select class="field" id="filterType" onchange="render()"><option value="">כל הסוגים</option><option>ספרים</option><option>מנגה / מנהווה</option></select><select class="field" id="filterStatus" onchange="render()"><option value="">כל הסטטוסים</option><option>לא סומן</option><option>לא נקרא</option><option>קוראת עכשיו</option><option>סיימתי</option><option>ננטש</option><option>רשימת משאלות</option></select></div><div class="toolbar"><button class="btn primary" onclick="openModal()">+ הוספת ספר</button><button class="btn" onclick="addShelf()">+ מדף חדש</button><button class="btn active" id="gridBtn" onclick="setMode('grid')">▦ כרטיסים</button><button class="btn" id="listBtn" onclick="setMode('list')">☷ רשימה</button><button class="btn" onclick="exportJson()">↓ ייצוא גיבוי</button><button class="btn" onclick="document.getElementById('importFile').click()">↑ טעינת גיבוי</button><input id="importFile" type="file" accept=".json,application/json" hidden onchange="importJson(event)"><button class="btn" onclick="resetDemo()">↺ ניקוי מקומי</button></div><p id="showing" class="muted"></p><div id="content"></div><p class="note">הערה: שמות מסוימים תוקנו קלות לצורכי תצוגה; רשומות לא ברורות שוות בדיקה מול הספרים הפיזיים. ניתן לסנכרן את הנתונים ל-Dropbox; כריכות אינן כלולות בגרסה הזאת.</p></main><div class="modalbg" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal" role="dialog" aria-modal="true"><h2 id="modalTitle">הוספת ספר</h2><form onsubmit="saveBook(event)"><div class="formgrid"><label class="wide">שם הספר<input id="bookTitle" required></label><label class="wide">שם הסופר/ת<input id="bookAuthor"></label><label>מדף<select id="shelfInput"></select></label><label>סוג<select id="bookType"><option>ספרים</option><option>מנגה / מנהווה</option></select></label><label>סדרה<input id="bookSeries" placeholder="למשל: Solo Leveling"></label><label>מספר כרך<input id="bookVol" min="1" type="number"></label><label class="wide">סטטוס<select id="bookStatus"><option>לא סומן</option><option>לא נקרא</option><option>קוראת עכשיו</option><option>סיימתי</option><option>ננטש</option><option>רשימת משאלות</option></select></label></div><div class="actions"><button id="deleteBtn" type="button" class="btn danger" onclick="deleteBook()">מחיקה</button><button type="button" class="btn" onclick="closeModal()">ביטול</button><button type="submit" class="btn primary">שמירת הספר</button></div></form></div></div><div class="syncoverlay" id="syncOverlay" onclick="if(event.target===this)closeSyncPanel()"><section class="syncpanel" role="dialog" aria-modal="true" aria-label="נתונים וסנכרון Dropbox"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">☁️ נתונים וסנכרון</h2><button type="button" onclick="closeSyncPanel()">✕</button></div><p id="syncStateText">לא מחובר</p><small>גרסת ספרייה 2.0 · <span id="syncCount">0</span> פריטים · סנכרון אחרון: <span id="syncLast">טרם בוצע</span></small><hr><label for="syncAppKey">Dropbox App key (לא App secret)</label><input id="syncAppKey" autocomplete="off" spellcheck="false" placeholder="App key"><div class="synchelper">חיבור באמצעות קוד הרשאה (PKCE), כמו בדשבורדים האחרים. אין צורך ב-Redirect URI.</div><div class="syncrow"><button class="primary" type="button" onclick="startDropboxAuth()">1. יצירת קישור הרשאה</button><a id="dropboxAuthLink" href="#" target="_blank" rel="noopener noreferrer" hidden style="color:#b8ddc9;font-weight:bold;padding:10px">2. פתיחת Dropbox לאישור</a></div><label for="dropboxAuthCode">3. הדביקי כאן את קוד ההרשאה ש-Dropbox מציג</label><input id="dropboxAuthCode" autocomplete="off" spellcheck="false" placeholder="קוד הרשאה חד-פעמי"><div class="syncrow"><button class="primary" type="button" onclick="finishDropboxAuth()">4. אישור קוד ההרשאה</button></div><div class="synchelper">אם אינך רואה את קישור ההרשאה, לחצי שוב על יצירת קישור. קוד הרשאה תקף פעם אחת בלבד.</div><div class="syncrow"><button class="primary" onclick="syncNow(true)">סנכרון עכשיו</button><button onclick="disconnectDropbox()">ניתוק Dropbox</button></div><small class="syncwarn">אם יש שינויים גם במכשיר וגם בענן, האפליקציה תבקש בחירה ולא תדרוס אוטומטית. אין להעלות את קובץ הגיבוי האישי ל-GitHub.</small><hr><div class="syncrow"><button onclick="exportJson()">ייצוא גיבוי JSON</button><button onclick="document.getElementById('importFile').click()">ייבוא קובץ JSON</button><button onclick="copyLibraryJson()">העתקת JSON</button></div><textarea id="syncPaste" rows="3" placeholder="אפשר להדביק כאן גיבוי JSON"></textarea><button onclick="importPastedJson()">ייבוא טקסט</button><div class="synclog" id="syncLog" role="status"></div><p><small>חיבור Dropbox דורש אתר HTTPS כגון GitHub Pages, אינטרנט והרשאות קריאה וכתיבה לאפליקציית Dropbox.</small></p></section></div><script>
-const seed=[];
-let books=JSON.parse(JSON.stringify(seed)),shelves=['מדף 1','מדף 2','מדף 3','מדף 4 · מנגה'];let mode='grid',editing=null;
-const $=id=>document.getElementById(id);
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function updateSelects(){const chosen=$('filterShelf').value; $('filterShelf').innerHTML='<option value="">כל המדפים</option>'+shelves.map(s=>`<option ${chosen===s?'selected':''} value="${esc(s)}">${esc(s)}</option>`).join('');$('shelfInput').innerHTML=shelves.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');}
-function render(){const q=$('search').value.trim().toLocaleLowerCase(),sf=$('filterShelf').value,t=$('filterType').value,st=$('filterStatus').value;const hits=books.filter(b=>(!q||(b.title+' '+b.author+' '+b.series).toLocaleLowerCase().includes(q))&&(!sf||b.shelf===sf)&&(!t||b.type===t)&&(!st||b.status===st));$('statBooks').textContent=books.length;$('statShelves').textContent=shelves.length;$('statManga').textContent=books.filter(b=>b.type==='מנגה / מנהווה').length;$('statRead').textContent=books.filter(b=>b.status==='סיימתי').length;$('showing').textContent=`מוצגים ${hits.length} מתוך ${books.length} ספרים`;let out='';for(const shelf of shelves){const a=hits.filter(b=>b.shelf===shelf);if(!a.length&&sf!==shelf)continue;out+=`<section class="shelf"><div class="shelfhead"><div><h2>📚 ${esc(shelf)}</h2><small>${a.length} פריטים מוצגים</small></div><button class="tiny" onclick="addToShelf('${esc(shelf).replace(/'/g,'&#39;')}')">+ הוספת ספר למדף</button></div>`;out+=a.length?`<div class="bookgrid ${mode==='list'?'listmode':''}">`+a.map(b=>`<article class="bookcard"><div><h3 dir="auto">${esc(b.title)}</h3><div class="author" dir="auto">${esc(b.author)}</div></div><span class="pill">${esc(b.status)}</span><div class="bookfooter"><span class="muted">${b.volume?'כרך '+esc(b.volume):esc(b.type)}</span><button class="tiny" onclick="editBook('${b.id}')">עריכה ✎</button></div></article>`).join('')+'</div>':'<div class="empty">אין ספרים שמתאימים לחיפוש במדף הזה</div>';if(shelf.includes('מנגה')){const groups={};books.filter(b=>b.shelf===shelf&&b.series&&b.volume).forEach(b=>(groups[b.series]??=[]).push(Number(b.volume)));for(const [series,vs] of Object.entries(groups)){const range=Array.from({length:Math.max(...vs)},(_,i)=>i+1);const missing=range.filter(n=>!vs.includes(n));if(missing.length)out+=`<div class="missing">📌 ${esc(series)} — כרכים חסרים בטווח הקיים: ${missing.join(', ')}</div>`}}out+='</section>'}$('content').innerHTML=out||'<div class="empty">לא נמצאו ספרים מתאימים</div>'}
-function setMode(m){mode=m;$('gridBtn').classList.toggle('active',m==='grid');$('listBtn').classList.toggle('active',m==='list');render()}
-function openModal(id){editing=id||null;const b=books.find(x=>x.id===id);$('modalTitle').textContent=b?'עריכת ספר':'הוספת ספר';$('bookTitle').value=b?.title||'';$('bookAuthor').value=b?.author||'';$('bookType').value=b?.type||'ספרים';$('bookSeries').value=b?.series||'';$('bookVol').value=b?.volume||'';$('bookStatus').value=b?.status||'לא סומן';$('shelfInput').value=b?.shelf||shelves[0];$('deleteBtn').style.display=b?'inline-block':'none';$('modal').classList.add('show');$('bookTitle').focus()}
-function addToShelf(s){openModal();$('shelfInput').value=s}
-function editBook(id){openModal(id)}
-function closeModal(){$('modal').classList.remove('show')}
-function saveBook(ev){ev.preventDefault();const item={title:$('bookTitle').value.trim(),author:$('bookAuthor').value.trim(),type:$('bookType').value,shelf:$('shelfInput').value,series:$('bookSeries').value.trim(),volume:Number($('bookVol').value)||null,status:$('bookStatus').value};if(!item.title)return;if(editing){const i=books.findIndex(b=>b.id===editing);books[i]={...books[i],...item}}else books.push({id:String(Date.now())+Math.random(),...item});closeModal();render()}
-function deleteBook(){if(editing&&confirm('למחוק את הספר?')){books=books.filter(b=>b.id!==editing);closeModal();render()}}
-function addShelf(){const name=prompt('שם המדף החדש:');if(name&&name.trim()&&!shelves.includes(name.trim())){shelves.push(name.trim());updateSelects();render()}}
-function resetDemo(){if(confirm('לנקות את הספרייה במכשיר זה? פעולה זו לא תמחק מידע מ-Dropbox; הגיבוי המקומי יישמר.')){books=JSON.parse(JSON.stringify(seed));shelves=['מדף 1','מדף 2','מדף 3','מדף 4 · מנגה'];$('search').value='';$('filterShelf').value='';$('filterType').value='';$('filterStatus').value='';updateSelects();render()}}
-function exportJson(){const data=JSON.stringify({books,shelves},null,2),blob=new Blob([data],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='my-library-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),500)}
-function importJson(ev){const f=ev.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!Array.isArray(data.books)||!Array.isArray(data.shelves))throw Error();books=data.books;shelves=data.shelves;updateSelects();render();alert('הספרייה נטענה ונשמרה במכשיר')}catch{alert('הקובץ אינו קובץ ספרייה תקין')}};reader.readAsText(f);ev.target.value=''}
-updateSelects();render();
-</script>
+    .mini-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:28px}
+    .mini-stat{background:linear-gradient(180deg, rgba(18,31,40,.88), rgba(15,25,28,.92));border:1px solid rgba(113,146,155,.35);border-radius:12px;padding:18px 18px 16px;min-height:108px}
+    .mini-stat b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:2.15rem;color:#f4e7cc;line-height:1;margin-bottom:8px}
+    .mini-stat small{font-size:1rem;color:#d7ddd6}
+
+    .section-card{background:linear-gradient(180deg, rgba(16,27,29,.96), rgba(14,24,26,.95));border:1px solid rgba(102,132,136,.35);border-radius:18px;padding:18px 18px 16px;box-shadow:var(--shadow)}
+    .search-shell{display:flex;flex-direction:column;gap:14px;margin-bottom:20px}
+    .search-row{display:grid;grid-template-columns:minmax(0,1fr) 180px 180px 180px;gap:12px}
+    .action-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+    .field{width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(93,122,126,.4);background:#07131e;color:#f2eedf;min-height:54px}
+    .field::placeholder{color:#7e9294}
+    .field:focus,.btn:focus,.hero-btn:focus,.top-btn:focus,textarea:focus{outline:2px solid rgba(140,174,162,.75);outline-offset:2px}
+
+    .section-kicker{font-size:.84rem;letter-spacing:.34em;text-transform:uppercase;color:#dec790;margin-bottom:6px}
+    .section-header{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin:10px 0 16px}
+    .section-header h2{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:2.4rem;line-height:1;color:#f5ead3}
+    .section-header p,.muted,.note,.tiny-note{margin:0;color:#aab7b1}
+
+    .quick-shelves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+    .jump-card{display:flex;flex-direction:column;gap:8px;background:linear-gradient(180deg, rgba(17,29,35,.82), rgba(14,24,27,.96));border:1px solid rgba(122,151,159,.28);border-radius:16px;padding:16px;text-decoration:none;color:inherit}
+    .jump-card:hover{border-color:rgba(198,166,117,.55);transform:translateY(-1px)}
+    .jump-card strong{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.6rem;color:#f3e6ca}
+    .jump-card span{color:#b3c1bb;font-size:.96rem}
+
+    .showing{margin:0 0 14px;color:#c8d0ca}
+    .shelf{border:1px solid rgba(109,138,143,.3);background:linear-gradient(180deg, rgba(15,24,27,.98), rgba(11,19,21,.98));border-radius:20px;overflow:hidden;margin:18px 0;box-shadow:var(--shadow)}
+    .shelfhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;padding:20px 22px 14px;border-bottom:1px solid rgba(198,166,117,.14)}
+    .shelf-title{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:2rem;color:#f6ebd4}
+    .shelf-meta{color:#a7b4ae;font-size:.95rem;margin-top:4px}
+    .bookgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;padding:20px}
+    .bookgrid.listmode{display:block;padding:8px 18px 20px}
+    .bookcard{position:relative;border:1px solid rgba(113,142,146,.26);border-radius:18px;padding:16px 16px 14px;background:linear-gradient(160deg, rgba(32,47,50,.95), rgba(20,31,35,.98));display:flex;flex-direction:column;gap:14px;min-height:210px;overflow:hidden}
+    .bookcard::before{content:'';position:absolute;inset:0 auto 0 0;width:14px;background:linear-gradient(180deg, #6c5533, #b99052 46%, #765c37 100%);opacity:.86}
+    .bookcard::after{content:'';position:absolute;left:14px;top:0;bottom:0;width:1px;background:rgba(255,255,255,.16)}
+    .bookcard:hover{border-color:rgba(198,166,117,.48);transform:translateY(-1px)}
+    .book-top{padding-left:16px;display:flex;flex-direction:column;gap:7px}
+    .book-title{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.65rem;line-height:1.06;color:#f5ead4}
+    .author{color:#d4d9d3;font-size:.98rem;line-height:1.45}
+    .meta-list{display:flex;flex-wrap:wrap;gap:8px;padding-left:16px}
+    .pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 11px;background:#1c302f;color:#d7e9df;border:1px solid rgba(111,162,143,.25);font-size:.82rem}
+    .pill.secondary{background:#222c34;border-color:rgba(130,150,176,.22);color:#dbe2ec}
+    .bookfooter{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-left:16px}
+    .tiny{background:none;border:0;color:#dfc996;font-weight:700;padding:4px 0}
+    .tiny:hover{text-decoration:underline}
+    .listmode .bookcard{min-height:unset;padding:14px 18px 14px 20px;display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,.9fr) auto;align-items:center;gap:14px;margin-top:12px}
+    .listmode .bookcard::before,.listmode .bookcard::after{display:none}
+    .listmode .book-top,.listmode .meta-list,.listmode .bookfooter{padding-left:0}
+    .listmode .bookfooter{justify-content:flex-end;margin-top:0}
+    .missing{margin:0 20px 18px;padding:12px 14px;border-radius:14px;background:#1a2328;border:1px solid rgba(198,166,117,.22);color:#dccba7}
+    .empty{padding:28px 20px;color:#aab7b1}
+
+    .modalbg,.syncoverlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,8,10,.78);z-index:1000}
+    .modalbg.show,.syncoverlay.show{display:flex}
+    .modal,.syncpanel{width:min(700px,100%);max-height:90vh;overflow:auto;background:linear-gradient(180deg, rgba(15,24,27,.99), rgba(11,19,21,.99));border:1px solid rgba(198,166,117,.36);border-radius:22px;color:var(--ink);box-shadow:var(--shadow);padding:24px}
+    .modal h2,.syncpanel h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:2.2rem;color:#f7edd5;margin:0 0 14px}
+    .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .formgrid label{display:flex;flex-direction:column;gap:6px;font-size:.94rem;color:#d8dfd9}
+    .formgrid label.wide{grid-column:1/-1}
+    .formgrid input,.formgrid select,.syncpanel input,.syncpanel textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(95,125,129,.4);background:#0b1720;color:#f2eedf}
+    .actions,.syncrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .actions{justify-content:flex-end;margin-top:18px}
+    .danger{color:var(--danger)}
+    .syncbar{display:none}
+    .syncbutton{border:1px solid rgba(198,166,117,.36);background:linear-gradient(180deg, rgba(17,28,38,.96), rgba(16,26,36,.92));color:#f4eee3;padding:14px 18px;border-radius:12px;min-height:52px;font-weight:700}
+    .syncbutton.ok{border-color:rgba(100,180,120,.42)}
+    .syncbutton.busy{border-color:rgba(125,175,216,.42)}
+    .syncbutton.error{border-color:rgba(214,120,120,.48)}
+    .sync-auth-link{display:none;padding:11px 14px;background:#23343b;border:1px solid rgba(136,172,161,.45);border-radius:12px;text-decoration:none}
+    .sync-auth-link.visible{display:inline-flex}
+    .syncinfo,.synchelper,.syncpanel small,.synclog{color:#b4c0ba}
+    .syncwarn{color:#e1c998}
+    .synclog{white-space:pre-wrap;line-height:1.6;min-height:20px}
+    .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+
+    @media (max-width: 1100px){
+      .hero{grid-template-columns:1fr;padding:24px;min-height:0}
+      .hero-right{grid-template-columns:1fr 1fr}
+      .mini-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .quick-shelves{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .search-row{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 760px){
+      .shell{padding:10px 6px 52px}
+      .brand-title{font-size:1.7rem}
+      .hero-title{font-size:3.1rem}
+      .hero-copy{font-size:1rem}
+      .hero-right{grid-template-columns:1fr}
+      .mini-stats{grid-template-columns:1fr 1fr}
+      .search-row{grid-template-columns:1fr}
+      .action-row{justify-content:flex-start}
+      .quick-shelves{grid-template-columns:1fr}
+      .bookgrid{grid-template-columns:1fr}
+      .listmode .bookcard{grid-template-columns:1fr}
+      .formgrid{grid-template-columns:1fr}
+      .formgrid label.wide{grid-column:auto}
+      .topbar{padding:12px}
+      .top-btn,.syncbutton,.hero-btn,.btn{width:100%;justify-content:center}
+      .nav-actions,.actions,.syncrow,.hero-actions{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon"><img src="./favicon.png" alt="Library icon"></div>
+        <div>
+          <h1 class="brand-title">The Midnight Library</h1>
+          <div class="brand-sub">Personal Book Archive</div>
+        </div>
+      </div>
+      <nav class="nav-actions" aria-label="Primary navigation">
+        <button class="top-btn active" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Overview</button>
+        <button class="top-btn" type="button" onclick="scrollToId('catalogSection')">Books</button>
+        <button class="top-btn" type="button" onclick="scrollToId('seriesSection')">Series</button>
+        <button class="top-btn" type="button" onclick="scrollToId('shelvesSection')">Shelves</button>
+        <button class="top-btn outline-gold" type="button" onclick="openSyncPanel()">☁ Dropbox<span class="status-dot" aria-hidden="true"></span></button>
+        <button class="top-btn" type="button" onclick="openSyncPanel()">⚙ Settings</button>
+      </nav>
+    </header>
+
+    <section class="hero" id="top">
+      <div class="hero-left">
+        <div class="hero-kicker">A private collection of worlds</div>
+        <h2 class="hero-title">The Midnight Library</h2>
+        <p class="hero-copy">A home for every novel, volume, and beloved series on your shelves — with local storage, Dropbox sync, and room for your entire personal collection.</p>
+        <div class="hero-actions">
+          <button class="hero-btn primary" type="button" onclick="openModal()">✦ Add book</button>
+          <button class="hero-btn" type="button" onclick="scrollToId('catalogSection')">📚 Browse all books</button>
+          <button class="hero-btn" type="button" onclick="document.getElementById('importFile').click()">⬆ Import backup</button>
+          <button class="hero-btn" type="button" onclick="openSyncPanel()">☁ Dropbox sync</button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-stat"><b id="heroReading">0</b><span>Currently reading</span></div>
+        <div class="hero-stat"><b id="heroFinished">0</b><span>Finished books</span></div>
+        <div class="hero-stat"><b id="heroManga">0</b><span>Manga / manhwa volumes</span></div>
+        <div class="hero-stat"><b id="heroWishlist">0</b><span>Wishlist entries</span></div>
+      </div>
+    </section>
+
+    <div class="mini-stats">
+      <div class="mini-stat"><b id="statBooks">0</b><small>Book entries</small></div>
+      <div class="mini-stat"><b id="statShelves">0</b><small>Shelves</small></div>
+      <div class="mini-stat"><b id="statManga">0</b><small>Manga volumes</small></div>
+      <div class="mini-stat"><b id="statRead">0</b><small>Finished</small></div>
+      <div class="mini-stat"><b id="statSeries">0</b><small>Tracked series</small></div>
+    </div>
+
+    <section class="section-card" id="catalogSection">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Quick search</div>
+          <h2>Browse the stacks</h2>
+          <p>Search your books, filter by shelf, and keep track of missing volumes.</p>
+        </div>
+      </div>
+      <div class="search-shell">
+        <div class="search-row">
+          <input class="field" id="search" placeholder="Search titles, authors, series..." oninput="render()">
+          <select class="field" id="filterShelf" onchange="render()"><option value="">All shelves</option></select>
+          <select class="field" id="filterType" onchange="render()"><option value="">All formats</option><option>Books</option><option>Manga / Manhwa</option></select>
+          <select class="field" id="filterStatus" onchange="render()"><option value="">All statuses</option><option>Unsorted</option><option>Unread</option><option>Currently Reading</option><option>Finished</option><option>Abandoned</option><option>Wishlist</option></select>
+        </div>
+        <div class="action-row">
+          <button class="btn primary" type="button" onclick="openModal()">+ Add book</button>
+          <button class="btn" type="button" onclick="addShelf()">+ Add shelf</button>
+          <button class="btn" type="button" id="gridBtn" onclick="setMode('grid')">▦ Card view</button>
+          <button class="btn" type="button" id="listBtn" onclick="setMode('list')">☷ List view</button>
+          <button class="btn" type="button" onclick="exportJson()">↓ Export backup</button>
+          <button class="btn" type="button" onclick="document.getElementById('importFile').click()">↑ Import backup</button>
+          <input id="importFile" type="file" accept=".json,application/json" hidden onchange="importJson(event)">
+          <button class="btn" type="button" onclick="resetDemo()">↺ Reset local library</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="shelvesSection" style="margin-top:22px">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Quick shelves</div>
+          <h2>Your library wings</h2>
+          <p>Jump back into the shelves you use most.</p>
+        </div>
+      </div>
+      <div id="quickShelves" class="quick-shelves"></div>
+    </section>
+
+    <section id="seriesSection" class="section-header" style="margin-top:24px;margin-bottom:10px">
+      <div>
+        <div class="section-kicker">Collection view</div>
+        <h2>The collection</h2>
+        <p id="showing" class="showing">Showing 0 entries.</p>
+      </div>
+    </section>
+    <div id="content"></div>
+    <p class="tiny-note">Note: your data is stored locally in the browser and can be synced to Dropbox after you connect the app. Cover images are not included in this version, but the hero artwork has been redesigned to fit the Midnight Archive look more closely.</p>
+  </main>
+
+  <div class="modalbg" id="modal" onclick="if(event.target===this)closeModal()">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 id="modalTitle">Add book</h2>
+      <form onsubmit="saveBook(event)">
+        <div class="formgrid">
+          <label class="wide">Title<input id="bookTitle" required></label>
+          <label class="wide">Author<input id="bookAuthor"></label>
+          <label>Shelf<select id="shelfInput"></select></label>
+          <label>Format<select id="bookType"><option>Books</option><option>Manga / Manhwa</option></select></label>
+          <label>Series<input id="bookSeries" placeholder="For example: Solo Leveling"></label>
+          <label>Volume number<input id="bookVol" min="1" type="number"></label>
+          <label class="wide">Status<select id="bookStatus"><option>Unsorted</option><option>Unread</option><option>Currently Reading</option><option>Finished</option><option>Abandoned</option><option>Wishlist</option></select></label>
+        </div>
+        <div class="actions">
+          <button id="deleteBtn" type="button" class="btn danger" onclick="deleteBook()">Delete</button>
+          <button type="button" class="btn" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn primary">Save book</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="syncoverlay" id="syncOverlay" onclick="if(event.target===this)closeSyncPanel()">
+    <section class="syncpanel" role="dialog" aria-modal="true" aria-label="Dropbox data and sync">
+      <div class="panel-head">
+        <h2>☁ Dropbox sync</h2>
+        <button type="button" class="btn" onclick="closeSyncPanel()">✕</button>
+      </div>
+      <p id="syncStateText">Not connected</p>
+      <small>Library version 2.1 · <span id="syncCount">0</span> items · Last sync: <span id="syncLast">never</span></small>
+      <hr>
+      <label for="syncAppKey">Dropbox App key (not the App secret)</label>
+      <input id="syncAppKey" autocomplete="off" spellcheck="false" placeholder="App key">
+      <div class="synchelper">This uses the same PKCE code flow as your other dashboards. No redirect URI is needed here.</div>
+      <div class="syncrow" style="margin-top:10px">
+        <button class="btn primary" type="button" onclick="startDropboxAuth()">1. Generate authorization link</button>
+        <a id="dropboxAuthLink" class="sync-auth-link" href="#" target="_blank" rel="noopener noreferrer">2. Open Dropbox approval</a>
+      </div>
+      <label for="dropboxAuthCode" style="margin-top:12px;display:block">3. Paste the one-time authorization code shown by Dropbox</label>
+      <input id="dropboxAuthCode" autocomplete="off" spellcheck="false" placeholder="Authorization code">
+      <div class="syncrow">
+        <button class="btn primary" type="button" onclick="finishDropboxAuth()">4. Confirm code</button>
+      </div>
+      <div class="synchelper">If the approval link does not appear, generate it again. Each code works only once.</div>
+      <div class="syncrow" style="margin-top:12px">
+        <button class="syncbutton" type="button" id="syncButton" onclick="syncNow(true)">☁ Dropbox · Disconnected</button>
+        <button class="btn" type="button" onclick="disconnectDropbox()">Disconnect Dropbox</button>
+      </div>
+      <div id="syncInfo" class="syncinfo" style="margin-top:8px">Local storage is active</div>
+      <small class="syncwarn">If the library changes both locally and in the cloud, the app will ask you what to keep instead of overwriting automatically. Do not upload your private JSON file to GitHub.</small>
+      <hr>
+      <div class="syncrow">
+        <button class="btn" type="button" onclick="exportJson()">Export JSON backup</button>
+        <button class="btn" type="button" onclick="document.getElementById('importFile').click()">Import JSON file</button>
+        <button class="btn" type="button" onclick="copyLibraryJson()">Copy JSON</button>
+      </div>
+      <textarea id="syncPaste" rows="4" placeholder="You can also paste a JSON backup here."></textarea>
+      <div class="syncrow">
+        <button class="btn" type="button" onclick="importPastedJson()">Import pasted text</button>
+      </div>
+      <div class="synclog" id="syncLog" role="status"></div>
+      <p><small>Dropbox sync requires an HTTPS site such as GitHub Pages, an internet connection, and read/write permissions for the Dropbox app.</small></p>
+    </section>
+  </div>
+
 <script>
-/* Library Cloud 1.0 — persistent state and Dropbox PKCE. Never publish private books in this file. */
-const LIB_KEY='library-dashboard-data-v1', DB_KEY='library-dashboard-dropbox-v1', CLOUD_PATH='/library-dashboard.json';
-let dbState={};let baseHash=null, baseRev=null, dirty=false, syncBusy=false, syncError=false, rerun=false, syncTimer=null, authVerifier='';
-function snapshot(){return {books:books.map(b=>({...b})),shelves:[...shelves]}}
-function validLibrary(x){return !!x&&Array.isArray(x.books)&&Array.isArray(x.shelves)&&x.shelves.every(s=>typeof s==='string'&&s.length<200)&&x.books.length<100000&&x.books.every(b=>b&&typeof b.title==='string'&&typeof b.id==='string'&&typeof b.shelf==='string'&&typeof b.author==='string'&&typeof b.type==='string'&&typeof b.status==='string'&&('series' in b))}
-function canonical(x){return JSON.stringify({books:x.books,shelves:x.shelves})}
-function localSave(edited=true){try{const str=canonical(snapshot());const old=localStorage.getItem(LIB_KEY);if(old&&old!==str)localStorage.setItem(LIB_KEY+'-backup',old);localStorage.setItem(LIB_KEY,str);if(edited){dirty=true;dbState.dirty=true;saveDbState();queueSync()}updateSyncUI()}catch(e){setSyncLog('שגיאה בשמירה המקומית: '+e.message);updateSyncUI('error')}}
-function restoreLocal(){try{const s=localStorage.getItem(LIB_KEY);if(s){const x=JSON.parse(s);if(validLibrary(x)){books=x.books;shelves=x.shelves;}}const d=localStorage.getItem(DB_KEY);if(d)dbState=JSON.parse(d);baseHash=dbState.baseHash||null;baseRev=dbState.rev||null;dirty=!!dbState.dirty;updateSelects();render()}catch(e){console.warn(e)}updateSyncUI()}
-function saveDbState(){localStorage.setItem(DB_KEY,JSON.stringify(dbState))}
-function setSyncLog(s){const el=document.getElementById('syncLog');if(el)el.textContent=s}
-function openSyncPanel(){document.getElementById('syncOverlay').classList.add('show');document.getElementById('syncAppKey').value=dbState.appKey||'';updateSyncUI()}
-function closeSyncPanel(){document.getElementById('syncOverlay').classList.remove('show')}
-function updateSyncUI(forced){const btn=document.getElementById('syncButton');if(!btn)return;const status=forced||(syncBusy?'busy':syncError?'error':(!navigator.onLine?'pending':!dbState.refreshToken?'pending':dirty?'pending':dbState.lastSynced?'ok':'pending'));btn.className='syncbutton'+(status==='ok'?' ok':status==='busy'?' busy':status==='error'?' error':'');const labels={ok:'מסונכרן',pending:(!navigator.onLine?'לא מקוון':!dbState.refreshToken?'מנותק':'ממתין לסנכרון'),busy:'מסנכרן...',error:'שגיאת סנכרון'};btn.textContent='☁️ Dropbox · '+labels[status];document.getElementById('syncInfo').textContent=status==='ok'?'הנתונים המקומיים תואמים לסנכרון האחרון':labels[status];document.getElementById('syncStateText').textContent=labels[status];document.getElementById('syncCount').textContent=books.length;document.getElementById('syncLast').textContent=dbState.lastSynced?new Date(dbState.lastSynced).toLocaleString('he-IL'):'טרם בוצע'}
-function queueSync(){clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncNow(false),1200)}
-function urlBase64(bytes){let s='';for(const b of bytes)s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-async function sha256(input){const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(input));return urlBase64(new Uint8Array(bytes))}
-async function digestSnapshot(x){return sha256(canonical(x))}
-const PKCE_KEY='library-dashboard-pkce-v3';
-function authErrorMessage(x,status){let e=x?.error_description||x?.error_summary||x?.error||('HTTP '+status);return typeof e==='string'?e:JSON.stringify(e)}
-async function startDropboxAuth(){
- const key=$('syncAppKey').value.trim();
- if(!/^[A-Za-z0-9_-]{8,100}$/.test(key)){setSyncLog('יש להזין Dropbox App key תקין, לא App secret.');return}
- if(location.protocol!=='https:'||!window.crypto?.subtle){setSyncLog('התחברות Dropbox מחייבת לפתוח את כתובת GitHub Pages ב-HTTPS.');return}
- try{
-  const verifier=urlBase64(crypto.getRandomValues(new Uint8Array(48)));
-  const challenge=await sha256(verifier);
-  localStorage.setItem(PKCE_KEY,JSON.stringify({key,verifier,created:Date.now()}));
-  const q=new URLSearchParams({client_id:key,response_type:'code',token_access_type:'offline',code_challenge:challenge,code_challenge_method:'S256'});
-  const link=$('dropboxAuthLink');link.href='https://www.dropbox.com/oauth2/authorize?'+q.toString();link.hidden=false;
-  $('dropboxAuthCode').value='';syncError=false;setSyncLog('קישור ההרשאה מוכן. פתחי את Dropbox, אשרי, העתיקי את הקוד והדביקי אותו כאן.');updateSyncUI();
- }catch(e){syncError=true;setSyncLog('לא ניתן ליצור קישור הרשאה: '+e.message);updateSyncUI('error')}
+const seed=[];
+const DEFAULT_SHELVES=['Shelf One','Shelf Two','Shelf Three','Shelf Four · Manga'];
+const STATUS_ORDER=['Unsorted','Unread','Currently Reading','Finished','Abandoned','Wishlist'];
+const TYPE_ORDER=['Books','Manga / Manhwa'];
+const LIB_KEY='midnight-library-data';
+const MODE_KEY='midnight-library-mode';
+const DB_KEY='midnight-library-dropbox';
+const PKCE_KEY='midnight-library-dropbox-pkce';
+const CLOUD_PATH='/Apps/MidnightLibrary/library_data.json';
+let books=JSON.parse(JSON.stringify(seed));
+let shelves=[...DEFAULT_SHELVES];
+let mode=localStorage.getItem(MODE_KEY)||'grid';
+let editing=null;
+let syncBusy=false, syncError=false, dirty=false, rerun=false, syncTimer=null, baseHash=null, baseRev=null;
+let dbState=loadDbState();
+const $=id=>document.getElementById(id);
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function uid(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4)}
+function scrollToId(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});}
+
+const shelfMap={'מדף 1':'Shelf One','מדף 2':'Shelf Two','מדף 3':'Shelf Three','מדף 4 · מנגה':'Shelf Four · Manga'};
+const typeMap={'ספרים':'Books','מנגה / מנהווה':'Manga / Manhwa','Books':'Books','Manga / Manhwa':'Manga / Manhwa'};
+const statusMap={'לא סומן':'Unsorted','לא נקרא':'Unread','קוראת עכשיו':'Currently Reading','סיימתי':'Finished','ננטש':'Abandoned','רשימת משאלות':'Wishlist','Unsorted':'Unsorted','Unread':'Unread','Currently Reading':'Currently Reading','Finished':'Finished','Abandoned':'Abandoned','Wishlist':'Wishlist'};
+
+function normalizeShelfName(s){return shelfMap[s]||String(s||'').trim()||'Shelf';}
+function normalizeType(t){return typeMap[t]||'Books';}
+function normalizeStatus(s){return statusMap[s]||'Unsorted';}
+function titleShelfFallback(name,index){if(name) return name; return 'Shelf '+(index+1)}
+function normalizeBook(b){
+  return {
+    id:String(b.id||uid()),
+    title:String(b.title||'').trim(),
+    author:String(b.author||'').trim(),
+    shelf:normalizeShelfName(b.shelf),
+    type:normalizeType(b.type),
+    volume:b.volume===''||b.volume==null?null:Number(b.volume),
+    series:String(b.series||'').trim(),
+    status:normalizeStatus(b.status),
+    originalPosition:Number.isFinite(Number(b.originalPosition))?Number(b.originalPosition):null
+  }
 }
+function normalizeLibrary(x){
+  const nextShelves=(Array.isArray(x?.shelves)?x.shelves:DEFAULT_SHELVES).map((s,i)=>normalizeShelfName(titleShelfFallback(String(s||'').trim(),i)));
+  const uniqueShelves=[];
+  for(const s of nextShelves){ if(!uniqueShelves.includes(s)) uniqueShelves.push(s); }
+  const nextBooks=(Array.isArray(x?.books)?x.books:[]).map(normalizeBook).filter(b=>b.title);
+  for(const b of nextBooks){ if(!uniqueShelves.includes(b.shelf)) uniqueShelves.push(b.shelf); }
+  return {books:nextBooks,shelves:uniqueShelves.length?uniqueShelves:[...DEFAULT_SHELVES]};
+}
+function validLibrary(x){return x&&Array.isArray(x.books)&&Array.isArray(x.shelves)}
+function snapshot(){return {books,shelves}}
+function canonical(obj){return JSON.stringify(obj,null,2)}
+async function digestSnapshot(obj){const data=new TextEncoder().encode(canonical(obj));const buf=await crypto.subtle.digest('SHA-256',data);return [...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function localSave(markDirty=true){localStorage.setItem(LIB_KEY,canonical(snapshot()));if(markDirty){dirty=true;dbState.dirty=true;saveDbState()}updateSyncUI()}
+function loadDbState(){try{return JSON.parse(localStorage.getItem(DB_KEY)||'{}')||{}}catch(e){return {}}}
+function saveDbState(){localStorage.setItem(DB_KEY,JSON.stringify(dbState))}
+function backupBeforeReplace(){const old=localStorage.getItem(LIB_KEY); if(old) localStorage.setItem(LIB_KEY+'-backup-'+Date.now(),old)}
+function setSyncLog(msg){const node=$('syncLog'); if(node) node.textContent=msg;}
+function queueSync(){clearTimeout(syncTimer); syncTimer=setTimeout(()=>syncNow(false),1500)}
+
+function restoreLocal(){
+  try{
+    const raw=localStorage.getItem(LIB_KEY);
+    if(raw){const parsed=JSON.parse(raw); const norm=normalizeLibrary(parsed); books=norm.books; shelves=norm.shelves;}
+  }catch(e){}
+  if(dbState.baseHash) baseHash=dbState.baseHash;
+  if(dbState.rev) baseRev=dbState.rev;
+}
+
+function updateSelects(){
+  const chosenShelf=$('filterShelf').value;
+  $('filterShelf').innerHTML='<option value="">All shelves</option>'+shelves.map(s=>`<option ${chosenShelf===s?'selected':''} value="${esc(s)}">${esc(s)}</option>`).join('');
+  $('shelfInput').innerHTML=shelves.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');
+}
+
+function computeSeriesCount(){return new Set(books.filter(b=>b.series).map(b=>b.series.toLowerCase())).size}
+function computeWishlist(){return books.filter(b=>b.status==='Wishlist').length}
+function computeReading(){return books.filter(b=>b.status==='Currently Reading').length}
+function computeFinished(){return books.filter(b=>b.status==='Finished').length}
+function computeManga(){return books.filter(b=>b.type==='Manga / Manhwa').length}
+
+function renderQuickShelves(filtered){
+  const container=$('quickShelves');
+  container.innerHTML='';
+  for(const shelf of shelves){
+    const count=filtered.filter(b=>b.shelf===shelf).length;
+    const allCount=books.filter(b=>b.shelf===shelf).length;
+    const card=document.createElement('a');
+    card.href='#'+slugify(shelf);
+    card.className='jump-card';
+    card.innerHTML=`<strong>${esc(shelf)}</strong><span>${allCount} total · ${count} visible</span>`;
+    container.appendChild(card);
+  }
+}
+function slugify(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'')||'shelf'}
+
+function render(){
+  const q=$('search').value.trim().toLocaleLowerCase();
+  const sf=$('filterShelf').value;
+  const t=$('filterType').value;
+  const st=$('filterStatus').value;
+  const hits=books.filter(b=>(!q || [b.title,b.author,b.series].join(' ').toLocaleLowerCase().includes(q)) && (!sf||b.shelf===sf) && (!t||b.type===t) && (!st||b.status===st));
+  $('statBooks').textContent=books.length;
+  $('statShelves').textContent=shelves.length;
+  $('statManga').textContent=computeManga();
+  $('statRead').textContent=computeFinished();
+  $('statSeries').textContent=computeSeriesCount();
+  $('heroReading').textContent=computeReading();
+  $('heroFinished').textContent=computeFinished();
+  $('heroManga').textContent=computeManga();
+  $('heroWishlist').textContent=computeWishlist();
+  $('showing').textContent=`Showing ${hits.length} of ${books.length} entries.`;
+  renderQuickShelves(hits);
+
+  let out='';
+  for(const shelf of shelves){
+    const a=hits.filter(b=>b.shelf===shelf);
+    if(!a.length && sf!==shelf) continue;
+    out += `<section class="shelf" id="${slugify(shelf)}"><div class="shelfhead"><div><h3 class="shelf-title">${esc(shelf)}</h3><div class="shelf-meta">${a.length} visible · ${books.filter(b=>b.shelf===shelf).length} total</div></div><button class="tiny" type="button" onclick="addToShelf(${JSON.stringify(shelf)})">+ Add book to shelf</button></div>`;
+    if(a.length){
+      out += `<div class="bookgrid ${mode==='list'?'listmode':''}">` + a.map(b => {
+        const secondary = b.volume ? `Volume ${esc(b.volume)}` : esc(b.type);
+        const seriesPill = b.series ? `<span class="pill secondary">${esc(b.series)}</span>` : '';
+        return `<article class="bookcard"><div class="book-top"><h4 class="book-title" dir="auto">${esc(b.title)}</h4><div class="author" dir="auto">${esc(b.author)||'Unknown author'}</div></div><div class="meta-list"><span class="pill">${esc(b.status)}</span>${seriesPill}</div><div class="bookfooter"><span class="muted">${secondary}</span><button class="tiny" type="button" onclick="editBook('${esc(b.id)}')">Edit ✎</button></div></article>`;
+      }).join('') + `</div>`;
+    } else {
+      out += '<div class="empty">No books in this shelf match the current filters.</div>';
+    }
+    if(shelf.toLowerCase().includes('manga')){
+      const groups={};
+      books.filter(b=>b.shelf===shelf && b.series && b.volume).forEach(b => (groups[b.series]??=[]).push(Number(b.volume)));
+      for(const [series, vols] of Object.entries(groups)){
+        const top=Math.max(...vols);
+        const missing=Array.from({length:top},(_,i)=>i+1).filter(n=>!vols.includes(n));
+        if(missing.length){
+          out += `<div class="missing">📌 ${esc(series)} — missing volumes within your current range: ${missing.join(', ')}</div>`;
+        }
+      }
+    }
+    out += `</section>`;
+  }
+  $('content').innerHTML = out || '<div class="empty section-card">No matching books were found.</div>';
+  $('gridBtn').classList.toggle('primary', mode==='grid');
+  $('listBtn').classList.toggle('primary', mode==='list');
+}
+
+function setMode(nextMode){mode=nextMode; localStorage.setItem(MODE_KEY,mode); render()}
+function openModal(id){
+  editing=id||null;
+  const b=books.find(x=>x.id===id);
+  $('modalTitle').textContent=b?'Edit book':'Add book';
+  $('bookTitle').value=b?.title||'';
+  $('bookAuthor').value=b?.author||'';
+  $('bookType').value=b?.type||'Books';
+  $('bookSeries').value=b?.series||'';
+  $('bookVol').value=b?.volume||'';
+  $('bookStatus').value=b?.status||'Unsorted';
+  $('shelfInput').value=b?.shelf||shelves[0];
+  $('deleteBtn').style.display=b?'inline-flex':'none';
+  $('modal').classList.add('show');
+  $('bookTitle').focus();
+}
+function closeModal(){$('modal').classList.remove('show')}
+function saveBook(ev){
+  ev.preventDefault();
+  const data=normalizeBook({
+    id:editing||uid(),
+    title:$('bookTitle').value,
+    author:$('bookAuthor').value,
+    shelf:$('shelfInput').value,
+    type:$('bookType').value,
+    series:$('bookSeries').value,
+    volume:$('bookVol').value,
+    status:$('bookStatus').value
+  });
+  if(!data.title.trim()) return;
+  if(editing){const i=books.findIndex(x=>x.id===editing); if(i>-1) books[i]=data;}
+  else {data.originalPosition=books.length+1; books.push(data);}
+  localSave(true); render(); closeModal();
+}
+function editBook(id){openModal(id)}
+function deleteBook(){
+  if(!editing) return;
+  if(!confirm('Delete this book from the library?')) return;
+  books = books.filter(b=>b.id!==editing);
+  editing=null; localSave(true); render(); closeModal();
+}
+function addShelf(){
+  const name=(prompt('Name for the new shelf:')||'').trim();
+  if(!name) return;
+  if(shelves.includes(name)){alert('A shelf with that name already exists.'); return;}
+  shelves.push(name); updateSelects(); localSave(true); render();
+}
+function addToShelf(shelf){openModal(); $('shelfInput').value=shelf; $('bookType').value=shelf.toLowerCase().includes('manga')?'Manga / Manhwa':'Books';}
+function exportJson(){
+  const blob=new Blob([canonical(snapshot())],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download='midnight-library-backup.json'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  setSyncLog('Backup exported.');
+}
+async function importJson(ev){
+  const f=ev.target.files?.[0]; if(!f) return;
+  try{
+    const parsed=JSON.parse(await f.text()); if(!validLibrary(parsed)) throw Error('Invalid file format');
+    if(!confirm('Import this backup and replace the local library?')) return;
+    const norm=normalizeLibrary(parsed); backupBeforeReplace(); books=norm.books; shelves=norm.shelves; updateSelects(); render(); localSave(true); setSyncLog(`Imported ${books.length} items.`);
+  }catch(e){alert('Import failed: '+e.message)} finally {ev.target.value=''}
+}
+function resetDemo(){
+  if(!confirm('Reset the local library on this device? This does not delete Dropbox data.')) return;
+  backupBeforeReplace(); books=[]; shelves=[...DEFAULT_SHELVES]; $('search').value=''; $('filterShelf').value=''; $('filterType').value=''; $('filterStatus').value=''; updateSelects(); render(); localSave(true); setSyncLog('Local library reset. Reload from Dropbox if needed.'); dbState.pullOnly=true; saveDbState();
+}
+
+// Dropbox sync helpers
+function openSyncPanel(){$('syncOverlay').classList.add('show'); updateSyncUI()}
+function closeSyncPanel(){$('syncOverlay').classList.remove('show')}
+function authErrorMessage(payload,status){
+  if(payload?.error_description) return payload.error_description;
+  if(payload?.error_summary) return payload.error_summary;
+  return 'OAuth request failed ('+status+')';
+}
+function updateSyncUI(forced){
+  const btn=$('syncButton'); if(!btn) return;
+  const status=forced || (syncBusy?'busy':syncError?'error':(!navigator.onLine?'pending':!dbState.refreshToken?'pending':dirty?'pending':dbState.lastSynced?'ok':'pending'));
+  btn.className='syncbutton'+(status==='ok'?' ok':status==='busy'?' busy':status==='error'?' error':'');
+  const labels={ok:'Synced',pending:(!navigator.onLine?'Offline':!dbState.refreshToken?'Disconnected':'Waiting to sync'),busy:'Syncing...',error:'Sync error'};
+  btn.textContent='☁ Dropbox · '+labels[status];
+  $('syncInfo').textContent = status==='ok' ? 'Local data matches the latest sync.' : labels[status];
+  $('syncStateText').textContent = labels[status];
+  $('syncCount').textContent = books.length;
+  $('syncLast').textContent = dbState.lastSynced ? new Date(dbState.lastSynced).toLocaleString('en-US') : 'never';
+}
+function restorePkceState(){try{return JSON.parse(localStorage.getItem(PKCE_KEY)||'null')}catch(e){return null}}
+function savePkceState(v){localStorage.setItem(PKCE_KEY,JSON.stringify(v))}
+function b64url(buffer){return btoa(String.fromCharCode(...new Uint8Array(buffer))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function sha256(str){return await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str))}
+function randomString(len=64){const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~';const arr=new Uint8Array(len);crypto.getRandomValues(arr);return Array.from(arr,x=>chars[x%chars.length]).join('')}
+
+async function startDropboxAuth(){
+  const key=$('syncAppKey').value.trim();
+  if(!/^[A-Za-z0-9_-]{8,100}$/.test(key)){setSyncLog('Please enter a valid Dropbox App key, not the App secret.'); return;}
+  if(location.protocol!=='https:'||!window.crypto?.subtle){setSyncLog('Dropbox connection requires the GitHub Pages URL over HTTPS.'); return;}
+  try{
+    const verifier=randomString(64); const challenge=b64url(await sha256(verifier));
+    const authUrl='https://www.dropbox.com/oauth2/authorize?'+new URLSearchParams({client_id:key,response_type:'code',token_access_type:'offline',code_challenge_method:'S256',code_challenge:challenge});
+    savePkceState({key,verifier,created:Date.now()});
+    const link=$('dropboxAuthLink'); link.href=authUrl; link.hidden=false; link.classList.add('visible'); $('dropboxAuthCode').value=''; syncError=false;
+    setSyncLog('Authorization link is ready. Open Dropbox, approve the app, copy the code, and paste it here.'); updateSyncUI();
+  }catch(e){syncError=true; setSyncLog('Could not create the authorization link: '+e.message); updateSyncUI('error')}
+}
+
 async function finishDropboxAuth(){
- const code=$('dropboxAuthCode').value.trim();
- let pending=null;try{pending=JSON.parse(localStorage.getItem(PKCE_KEY)||'null')}catch(e){}
- if(!code){setSyncLog('יש להדביק את קוד ההרשאה שקיבלת מ-Dropbox.');return}
- if(!pending||Date.now()-pending.created>20*60*1000){setSyncLog('פג תוקף בקשת ההרשאה. יש ליצור קישור חדש ולקבל קוד חדש.');return}
- if(syncBusy){setSyncLog('מתבצע סנכרון. נסי שוב כשהוא יסתיים.');return}
- setSyncLog('מאמתת את קוד ההרשאה מול Dropbox...');
- try{
-  const body=new URLSearchParams({grant_type:'authorization_code',code,client_id:pending.key,code_verifier:pending.verifier});
+  const code=$('dropboxAuthCode').value.trim();
+  const pending=restorePkceState();
+  if(!code){setSyncLog('Paste the authorization code provided by Dropbox.'); return;}
+  if(!pending || Date.now()-pending.created>20*60*1000){setSyncLog('The authorization request expired. Generate a new link and get a fresh code.'); return;}
+  if(syncBusy){setSyncLog('A sync is already in progress. Please wait and try again.'); return;}
+  setSyncLog('Verifying the Dropbox authorization code...');
+  try{
+    const body=new URLSearchParams({grant_type:'authorization_code',code,client_id:pending.key,code_verifier:pending.verifier});
+    const r=await fetch('https://api.dropboxapi.com/oauth2/token',{method:'POST',body});
+    const x=await r.json();
+    if(!r.ok || !x.refresh_token) throw Error(authErrorMessage(x,r.status));
+    localStorage.removeItem(PKCE_KEY); $('dropboxAuthCode').value=''; $('dropboxAuthLink').hidden=true; $('dropboxAuthLink').classList.remove('visible');
+    dbState={...dbState,appKey:pending.key,refreshToken:x.refresh_token,baseHash:null,rev:null,lastSynced:null,dirty:true};
+    baseHash=null; baseRev=null; dirty=true; saveDbState(); syncError=false;
+    setSyncLog('Connection complete. Checking the cloud library...'); updateSyncUI();
+    await syncNow(false);
+  }catch(e){syncError=true; setSyncLog('Dropbox authentication failed: '+e.message+' · You can generate a new link and try again.'); updateSyncUI('error')}
+}
+async function getAccessToken(){
+  if(!dbState.refreshToken || !dbState.appKey) throw Error('Dropbox is not connected');
+  const body=new URLSearchParams({grant_type:'refresh_token',refresh_token:dbState.refreshToken,client_id:dbState.appKey});
   const r=await fetch('https://api.dropboxapi.com/oauth2/token',{method:'POST',body});
   const x=await r.json();
-  if(!r.ok||!x.refresh_token)throw Error(authErrorMessage(x,r.status));
-  localStorage.removeItem(PKCE_KEY);$('dropboxAuthCode').value='';$('dropboxAuthLink').hidden=true;
-  // New authorization may point to a different Dropbox account: never trust an old sync base.
-  dbState={...dbState,appKey:pending.key,refreshToken:x.refresh_token,baseHash:null,rev:null,lastSynced:null,dirty:true};
-  baseHash=null;baseRev=null;dirty=true;
-  saveDbState();syncError=false;
-  setSyncLog('החיבור הושלם. בודקת את הספרייה בענן...');updateSyncUI();
-  await syncNow(false);
- }catch(e){syncError=true;setSyncLog('אימות קוד Dropbox נכשל: '+e.message+' · אפשר ליצור קישור חדש ולנסות קוד חדש.');updateSyncUI('error')}
+  if(!r.ok || !x.access_token) throw Error(x.error_description || 'Could not refresh Dropbox access');
+  return x.access_token;
 }
-async function getAccessToken(){if(!dbState.refreshToken||!dbState.appKey)throw Error('לא מחובר ל-Dropbox');const body=new URLSearchParams({grant_type:'refresh_token',refresh_token:dbState.refreshToken,client_id:dbState.appKey});const r=await fetch('https://api.dropboxapi.com/oauth2/token',{method:'POST',body});const x=await r.json();if(!r.ok||!x.access_token)throw Error(x.error_description||'לא ניתן לחדש הרשאה');return x.access_token}
-async function cloudRead(token){const r=await fetch('https://content.dropboxapi.com/2/files/download',{method:'POST',headers:{Authorization:'Bearer '+token,'Dropbox-API-Arg':JSON.stringify({path:CLOUD_PATH})}});if(!r.ok){const raw=await r.text();if(r.status===409&&raw.includes('not_found'))return null;throw Error('Dropbox download '+r.status+': '+raw.slice(0,240))}const meta=JSON.parse(r.headers.get('Dropbox-API-Result')||'{}'),x=JSON.parse(await r.text());if(!validLibrary(x))throw Error('הקובץ בענן אינו בפורמט הספרייה המתאים');if(!meta.rev)throw Error('לא התקבל rev מ-Dropbox');return {value:x,rev:meta.rev}}
-async function cloudWrite(token,value,rev){const args={path:CLOUD_PATH,mode:rev?{'.tag':'update',update:rev}:'add',autorename:false,mute:true,strict_conflict:true};const r=await fetch('https://content.dropboxapi.com/2/files/upload',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/octet-stream','Dropbox-API-Arg':JSON.stringify(args)},body:canonical(value)});const txt=await r.text();if(!r.ok)throw Error('Dropbox upload '+r.status+': '+txt.slice(0,240));const m=JSON.parse(txt);if(!m.rev)throw Error('לא התקבלה גרסה לאחר העלאה');return m.rev}
-function backupBeforeReplace(){const old=localStorage.getItem(LIB_KEY);if(old)localStorage.setItem(LIB_KEY+'-backup-'+Date.now(),old)}
-function adoptCloud(cloud){backupBeforeReplace();books=cloud.value.books;shelves=cloud.value.shelves;updateSelects();render();localStorage.setItem(LIB_KEY,canonical(snapshot()));dirty=false;dbState.dirty=false}
-async function syncNow(manual=false){if(syncBusy){rerun=true;return}if(!dbState.refreshToken||!navigator.onLine){updateSyncUI();if(manual)setSyncLog('יש להתחבר ל-Dropbox ולוודא חיבור לאינטרנט');return}syncBusy=true;syncError=false;updateSyncUI();const initialHash=await digestSnapshot(snapshot());try{const token=await getAccessToken();let cloud=await cloudRead(token);const local=snapshot(),localHash=await digestSnapshot(local),cloudHash=cloud?await digestSnapshot(cloud.value):null,hasBase=!!baseHash;let action='none';if(!cloud){if(hasBase){throw Error('קובץ הענן חסר לאחר סנכרון קודם. לא מבצעת העלאה אוטומטית. צרי גיבוי ובדקי את Dropbox.')}if(!local.books.length){setSyncLog('הענן ריק. ייבאי את רשימת הספרים הפרטית לפני העלאה.');return}if(!manual){setSyncLog('קובץ ענן חדש: לחצי על "סנכרון עכשיו" כדי להעלות את הספרייה לראשונה.');return}if(!confirm('לא נמצא קובץ בענן. להעלות את '+local.books.length+' הספרים המקומיים ל-Dropbox?'))return;action='upload'}else if(!hasBase){if(local.books.length===0){action='download'}else if(localHash===cloudHash){action='same'}else{const choice=prompt('קיימים ספרים במכשיר ובענן. הקלידי 1 להעלאת המכשיר, 2 לטעינת הענן או ביטול. מומלץ לייצא גיבוי לפני בחירה.','2');action=choice==='1'?'upload':choice==='2'?'download':'cancel'}}else{const localChanged=localHash!==baseHash,cloudChanged=cloudHash!==baseHash;if(!localChanged&&!cloudChanged)action='same';else if(!localChanged&&cloudChanged)action='download';else if(localChanged&&!cloudChanged)action='upload';else if(localChanged&&cloudChanged){if(localHash===cloudHash)action='same';else{const choice=prompt('התנגשות: הספרייה השתנתה גם במכשיר וגם בענן. 1 = העלאת המכשיר, 2 = הורדת הענן, ביטול = ללא שינוי. מומלץ לגבות את שתי הגרסאות.','');action=choice==='1'?'upload':choice==='2'?'download':'cancel'}}else action='same'}if(action==='cancel'){setSyncLog('הסנכרון בוטל; הנתונים לא נדרסו.');return}if(action==='download'){if((await digestSnapshot(snapshot()))!==initialHash){rerun=true;setSyncLog('בוצעה עריכה במהלך הסנכרון; ננסה שוב.');return}adoptCloud(cloud);baseRev=cloud.rev;baseHash=cloudHash;setSyncLog('נטענו '+books.length+' ספרים מ-Dropbox')}else if(action==='upload'){if((await digestSnapshot(snapshot()))!==initialHash){rerun=true;setSyncLog('בוצעה עריכה במהלך הסנכרון; ננסה שוב.');return}const next=await cloudWrite(token,local,cloud?.rev||null);baseRev=next;baseHash=localHash;setSyncLog('נשמרו '+books.length+' ספרים ב-Dropbox')}else{baseRev=cloud.rev;baseHash=cloudHash;setSyncLog('הספרייה מעודכנת')}dbState.rev=baseRev;dbState.baseHash=baseHash;dbState.lastSynced=new Date().toISOString();const nowHash=await digestSnapshot(snapshot());dirty=nowHash!==baseHash;dbState.dirty=dirty;saveDbState();}catch(e){console.error(e);syncError=true;setSyncLog('שגיאת סנכרון: '+e.message);updateSyncUI('error');return}finally{syncBusy=false;updateSyncUI();if(rerun){rerun=false;queueSync()}}}
-function disconnectDropbox(){if(syncBusy){setSyncLog('לא ניתן לנתק באמצע סנכרון');return}if(!confirm('לנתק Dropbox במכשיר הזה? הספרים המקומיים וקובץ הענן יישמרו.'))return;dbState={};baseHash=null;baseRev=null;syncError=false;dirty=books.length>0;localStorage.removeItem(DB_KEY);updateSyncUI();setSyncLog('נותק Dropbox במכשיר. לביטול הרשאה מלאה יש להיכנס להגדרות Dropbox.')}
-function copyLibraryJson(){navigator.clipboard?.writeText(JSON.stringify(snapshot(),null,2)).then(()=>setSyncLog('הנתונים הועתקו')).catch(()=>setSyncLog('העתקה לא נתמכת בדפדפן הזה'))}
-function importPastedJson(){try{const x=JSON.parse(document.getElementById('syncPaste').value);if(!validLibrary(x))throw Error('מבנה לא תקין');if(!confirm('לייבא את הספרייה מהטקסט ולהחליף את הרשימה המקומית?'))return;backupBeforeReplace();books=x.books;shelves=x.shelves;updateSelects();render();localSave(true);setSyncLog('יובאו '+books.length+' ספרים')}catch(e){setSyncLog('ייבוא נכשל: '+e.message)}}
-// Existing UI functions call render() after changes; record persistent changes using targeted wrappers.
-const originalSaveBook=saveBook;saveBook=function(e){originalSaveBook(e);localSave(true)};
-const originalDeleteBook=deleteBook;deleteBook=function(){const before=books.length;originalDeleteBook();if(books.length!==before)localSave(true)};
-const originalAddShelf=addShelf;addShelf=function(){const n=shelves.length;originalAddShelf();if(shelves.length!==n)localSave(true)};
-resetDemo=function(){if(!confirm('לנקות את הספרייה המקומית? Dropbox לא יימחק; מומלץ קודם לייצא גיבוי.'))return;backupBeforeReplace();books=[];shelves=['מדף 1','מדף 2','מדף 3','מדף 4 · מנגה'];updateSelects();render();localSave(true);setSyncLog('הספרייה המקומית נוקתה; לא בוצעה מחיקה בענן. יש לטעון ענן מחדש לפני העלאה.');dbState.pullOnly=true;saveDbState()};
-// Original FileReader callback is asynchronous; use a replacement with schema checks and a backup.
-importJson=async function(ev){const f=ev.target.files?.[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!validLibrary(x))throw Error('פורמט לא תקין');if(!confirm('לייבא '+x.books.length+' פריטים ולהחליף את הספרייה המקומית?'))return;backupBeforeReplace();books=x.books;shelves=x.shelves;updateSelects();render();localSave(true);setSyncLog('יובאו '+books.length+' פריטים')}catch(e){alert('קובץ לא תקין: '+e.message)}finally{ev.target.value=''}};
-const syncOriginal=syncNow;syncNow=async function(manual=false){if(dbState.pullOnly){if(manual){if(confirm('בוצע ניקוי מקומי. לטעון את גרסת הענן?')){try{const token=await getAccessToken();const cloud=await cloudRead(token);if(!cloud)throw Error('קובץ הענן חסר');adoptCloud(cloud);baseRev=cloud.rev;baseHash=await digestSnapshot(cloud.value);dbState.rev=baseRev;dbState.baseHash=baseHash;dbState.pullOnly=false;dbState.lastSynced=new Date().toISOString();saveDbState();setSyncLog('גרסת הענן נטענה בהצלחה')}catch(e){setSyncLog(e.message)}updateSyncUI()}else setSyncLog('הספרייה המקומית נשמרה; העלאה חסומה לאחר ניקוי מקומי.');return}updateSyncUI();return}return syncOriginal(manual)};
-restoreLocal();window.addEventListener('online',()=>syncNow(false));window.addEventListener('focus',()=>syncNow(false));document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow(false)});setInterval(()=>{if(!document.hidden)syncNow(false)},60000);setTimeout(()=>syncNow(false),2500);
-if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.warn));
+async function cloudRead(token){
+  const r=await fetch('https://content.dropboxapi.com/2/files/download',{method:'POST',headers:{Authorization:'Bearer '+token,'Dropbox-API-Arg':JSON.stringify({path:CLOUD_PATH})}});
+  if(!r.ok){
+    const raw=await r.text();
+    if(r.status===409 && raw.includes('not_found')) return null;
+    throw Error('Dropbox download '+r.status+': '+raw.slice(0,240));
+  }
+  const meta=JSON.parse(r.headers.get('Dropbox-API-Result')||'{}');
+  const parsed=normalizeLibrary(JSON.parse(await r.text()));
+  if(!meta.rev) throw Error('Dropbox did not return a file revision.');
+  return {value:parsed,rev:meta.rev};
+}
+async function cloudWrite(token,value,rev){
+  const args={path:CLOUD_PATH,mode:rev?{'.tag':'update',update:rev}:'add',autorename:false,mute:true,strict_conflict:true};
+  const r=await fetch('https://content.dropboxapi.com/2/files/upload',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/octet-stream','Dropbox-API-Arg':JSON.stringify(args)},body:canonical(value)});
+  const txt=await r.text();
+  if(!r.ok) throw Error('Dropbox upload '+r.status+': '+txt.slice(0,240));
+  const meta=JSON.parse(txt); if(!meta.rev) throw Error('Dropbox did not return a new revision after upload.');
+  return meta.rev;
+}
+function adoptCloud(cloud){backupBeforeReplace(); books=cloud.value.books; shelves=cloud.value.shelves; updateSelects(); render(); localStorage.setItem(LIB_KEY,canonical(snapshot())); dirty=false; dbState.dirty=false;}
+
+async function syncNow(manual=false){
+  if(syncBusy){rerun=true; return}
+  if(!dbState.refreshToken || !navigator.onLine){ updateSyncUI(); if(manual) setSyncLog('Please connect Dropbox and make sure you are online.'); return; }
+  syncBusy=true; syncError=false; updateSyncUI();
+  const initialHash=await digestSnapshot(snapshot());
+  try{
+    const token=await getAccessToken();
+    let cloud=await cloudRead(token);
+    const local=snapshot(), localHash=await digestSnapshot(local), cloudHash=cloud?await digestSnapshot(cloud.value):null, hasBase=!!baseHash;
+    let action='none';
+    if(!cloud){
+      if(hasBase) throw Error('The cloud file is missing after a previous sync. Please export a backup and check Dropbox.');
+      if(!local.books.length){setSyncLog('The cloud is empty. Import your private book list before the first upload.'); return}
+      if(!manual){setSyncLog('A new cloud file can be created. Click “Sync now” to upload this library for the first time.'); return}
+      if(!confirm('No cloud file was found. Upload the current local library to Dropbox?')) return;
+      action='upload';
+    } else if(!hasBase){
+      if(local.books.length===0) action='download';
+      else if(localHash===cloudHash) action='same';
+      else { const choice=prompt('There is data both on this device and in Dropbox. Type 1 to upload the local library, 2 to load the cloud version, or cancel to stop.','2'); action=choice==='1'?'upload':choice==='2'?'download':'cancel'; }
+    } else {
+      const localChanged=localHash!==baseHash, cloudChanged=cloudHash!==baseHash;
+      if(!localChanged && !cloudChanged) action='same';
+      else if(!localChanged && cloudChanged) action='download';
+      else if(localChanged && !cloudChanged) action='upload';
+      else if(localHash===cloudHash) action='same';
+      else { const choice=prompt('Conflict detected: the library changed both locally and in Dropbox. Type 1 to upload the local version, 2 to download the cloud version, or cancel to stop.',''); action=choice==='1'?'upload':choice==='2'?'download':'cancel'; }
+    }
+    if(action==='cancel'){setSyncLog('Sync cancelled. No data was overwritten.'); return}
+    if(action==='download'){
+      if((await digestSnapshot(snapshot()))!==initialHash){rerun=true; setSyncLog('The library changed during sync, so another sync will run next.'); return}
+      adoptCloud(cloud); baseRev=cloud.rev; baseHash=cloudHash; setSyncLog('Loaded '+books.length+' items from Dropbox.');
+    } else if(action==='upload'){
+      if((await digestSnapshot(snapshot()))!==initialHash){rerun=true; setSyncLog('The library changed during sync, so another sync will run next.'); return}
+      const nextRev=await cloudWrite(token,local,cloud?.rev||null); baseRev=nextRev; baseHash=localHash; setSyncLog('Saved '+books.length+' items to Dropbox.');
+    } else {
+      baseRev=cloud.rev; baseHash=cloudHash; setSyncLog('The library is up to date.');
+    }
+    dbState.rev=baseRev; dbState.baseHash=baseHash; dbState.lastSynced=new Date().toISOString();
+    const nowHash=await digestSnapshot(snapshot()); dirty=nowHash!==baseHash; dbState.dirty=dirty; dbState.pullOnly=false; saveDbState();
+  }catch(e){console.error(e); syncError=true; setSyncLog('Sync error: '+e.message); updateSyncUI('error'); return}
+  finally{syncBusy=false; updateSyncUI(); if(rerun){rerun=false; queueSync()}}
+}
+
+function disconnectDropbox(){
+  if(syncBusy){setSyncLog('Cannot disconnect while a sync is running.'); return}
+  if(!confirm('Disconnect Dropbox on this device? Your local data and the cloud file will stay intact.')) return;
+  dbState={}; baseHash=null; baseRev=null; syncError=false; dirty=books.length>0; localStorage.removeItem(DB_KEY); updateSyncUI(); setSyncLog('Dropbox disconnected on this device. To fully revoke access, remove the app in your Dropbox account settings.');
+}
+function copyLibraryJson(){navigator.clipboard?.writeText(canonical(snapshot())).then(()=>setSyncLog('The library JSON was copied.')).catch(()=>setSyncLog('Clipboard copy is not supported in this browser.'))}
+function importPastedJson(){
+  try{
+    const parsed=JSON.parse($('syncPaste').value); if(!validLibrary(parsed)) throw Error('Invalid structure');
+    if(!confirm('Import this JSON text and replace the local library?')) return;
+    const norm=normalizeLibrary(parsed); backupBeforeReplace(); books=norm.books; shelves=norm.shelves; updateSelects(); render(); localSave(true); setSyncLog('Imported '+books.length+' items from pasted JSON.');
+  }catch(e){setSyncLog('Import failed: '+e.message)}
+}
+
+restoreLocal();
+updateSelects();
+render();
+updateSyncUI();
+window.addEventListener('online',()=>syncNow(false));
+window.addEventListener('focus',()=>syncNow(false));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden) syncNow(false)});
+setInterval(()=>{if(!document.hidden) syncNow(false)},60000);
+setTimeout(()=>syncNow(false),2500);
+if('serviceWorker' in navigator && location.protocol==='https:') window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.warn));
 </script>
-</body></html>
+</body>
+</html>

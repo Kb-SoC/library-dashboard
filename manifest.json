@@ -1,14 +1,14 @@
 {
   "id": "./",
-  "name": "הספרייה שלי — My Little Library",
-  "short_name": "My Library",
-  "lang": "he",
-  "dir": "rtl",
+  "name": "The Midnight Library \u2014 Personal Book Dashboard",
+  "short_name": "Midnight Library",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1215",
-  "theme_color": "#102729",
+  "background_color": "#081012",
+  "theme_color": "#0b1213",
   "icons": [
     {
       "src": "icon-192.png",
