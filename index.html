@@ -164,7 +164,9 @@
     .sync-auth-link.visible{display:inline-flex}
     .syncinfo,.synchelper,.syncpanel small,.synclog{color:#b4c0ba}
     .syncwarn{color:#e1c998}
-    .synclog{white-space:pre-wrap;line-height:1.6;min-height:20px}
+    .synclog{white-space:pre-wrap;line-height:1.6;min-height:20px}.synclog:empty{display:none}
+    .connection-notice{position:fixed;z-index:1200;top:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);pointer-events:none;text-align:center}
+    .connection-notice:not(:empty){background:#163b2b;color:#d9f7e4;border:1px solid #599b73;border-radius:12px;padding:14px 20px;box-shadow:0 8px 30px #0008;font-weight:600;line-height:1.4}
     .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
 
     @media (max-width: 1100px){
@@ -322,22 +324,22 @@
         <h2>☁ Dropbox sync</h2>
         <button type="button" class="btn" onclick="closeSyncPanel()">✕</button>
       </div>
-      <small>Midnight Library v2.2 · <span id="syncCount">0</span> items</small>
+      <small>Midnight Library v2.4 · <span id="syncCount">0</span> items</small>
       <p id="syncStateText">Not connected</p><p class="muted">Last sync: <span id="syncLast">never</span></p>
       <div class="syncrow"><button class="btn primary" id="syncButton" onclick="syncNow(true)">Sync now</button><button class="btn" onclick="disconnectDropbox()">Disconnect</button></div>
-      <hr><h3>Connect to Dropbox</h3><p class="muted">Use a Scoped access / App folder application with files.content.read and files.content.write permissions. Enter the App key only.</p>
+      <hr><h3>Connect to Dropbox</h3>
       <label for="syncAppKey">Dropbox App key</label><input id="syncAppKey" autocomplete="off" placeholder="App key">
       <button class="btn" style="width:100%;text-align:left" onclick="startDropboxAuth()">Connect and get authorization code</button>
       <a id="dropboxAuthLink" class="sync-auth-link" target="_blank" rel="noopener noreferrer">Open Dropbox approval</a>
       <div id="codeArea" hidden><label for="dropboxAuthCode">Authorization code</label><input id="dropboxAuthCode" autocomplete="off"><button class="btn primary" onclick="finishDropboxAuth()">Confirm code</button></div>
-      <p class="muted">Private cloud file: /Apps/MidnightLibrary/library_data.json. Credentials stay in this browser, not in the repository.</p><div id="syncInfo" hidden></div>
+      <div id="syncInfo" hidden></div>
       <button class="btn" style="width:100%;text-align:left" onclick="exportJson()">Export JSON backup</button>
       <details><summary>More backup options</summary><button class="btn" onclick="document.getElementById('importFile').click()">Import JSON file</button><button class="btn" onclick="copyLibraryJson()">Copy JSON</button><textarea id="syncPaste" rows="4"></textarea><button class="btn" onclick="importPastedJson()">Import pasted text</button></details>
       <div class="synclog" id="syncLog" role="status"></div>
-      <p><small>Dropbox sync requires an HTTPS site such as GitHub Pages, an internet connection, and read/write permissions for the Dropbox app.</small></p>
     </section>
   </div>
 
+  <div id="dropboxNotice" class="connection-notice" role="status" aria-live="polite" aria-atomic="true"></div>
 <script>
 const seed=[];
 const DEFAULT_SHELVES=['Shelf One','Shelf Two','Shelf Three','Shelf Four · Manga'];
@@ -400,6 +402,9 @@ function loadDbState(){try{return JSON.parse(localStorage.getItem(DB_KEY)||'{}')
 function saveDbState(){localStorage.setItem(DB_KEY,JSON.stringify(dbState))}
 function backupBeforeReplace(){const old=localStorage.getItem(LIB_KEY); if(old) localStorage.setItem(LIB_KEY+'-backup-'+Date.now(),old)}
 function setSyncLog(msg){const node=$('syncLog'); if(node) node.textContent=msg;}
+let connectionNoticeTimer;
+function clearConnectionNotice(){clearTimeout(connectionNoticeTimer); $('dropboxNotice').textContent=''}
+function notifyDropboxConnected(){clearConnectionNotice(); $('dropboxNotice').textContent='✓ Dropbox connected successfully'; connectionNoticeTimer=setTimeout(clearConnectionNotice,8000)}
 function queueSync(){clearTimeout(syncTimer); syncTimer=setTimeout(()=>syncNow(false),1500)}
 
 function restoreLocal(){
@@ -572,7 +577,7 @@ function updateSyncUI(forced){
   const btn=$('syncButton'); if(!btn) return;
   const status=forced || (syncBusy?'busy':syncError?'error':(!navigator.onLine?'pending':!dbState.refreshToken?'pending':dirty?'pending':dbState.lastSynced?'ok':'pending'));
   btn.className='syncbutton'+(status==='ok'?' ok':status==='busy'?' busy':status==='error'?' error':'');
-  const labels={ok:'Synced',pending:(!navigator.onLine?'Offline':!dbState.refreshToken?'Disconnected':'Waiting to sync'),busy:'Syncing...',error:'Sync error'};
+  const labels={ok:'Synced',pending:(!navigator.onLine?'Offline':!dbState.refreshToken?'Disconnected':'Connected · waiting to sync'),busy:'Syncing...',error:'Sync error'};
   btn.textContent='Sync now'; document.querySelector('.status-dot').style.background=status==='ok'?'#61c27c':status==='error'?'#cc7a7a':'#c6a775';
   $('syncInfo').textContent = status==='ok' ? 'Local data matches the latest sync.' : labels[status];
   $('syncStateText').textContent = labels[status];
@@ -613,6 +618,7 @@ async function finishDropboxAuth(){
     localStorage.removeItem(PKCE_KEY); $('dropboxAuthCode').value=''; $('dropboxAuthLink').hidden=true; $('dropboxAuthLink').classList.remove('visible'); $('codeArea').hidden=true;
     dbState={...dbState,appKey:pending.key,refreshToken:x.refresh_token,baseHash:null,rev:null,lastSynced:null,dirty:true};
     baseHash=null; baseRev=null; dirty=true; saveDbState(); syncError=false;
+    notifyDropboxConnected();
     setSyncLog('Connection complete. Checking the cloud library...'); updateSyncUI();
     await syncNow(false);
   }catch(e){syncError=true; setSyncLog('Dropbox authentication failed: '+e.message+' · You can generate a new link and try again.'); updateSyncUI('error')}
@@ -694,7 +700,7 @@ async function syncNow(manual=false){
 function disconnectDropbox(){
   if(syncBusy){setSyncLog('Cannot disconnect while a sync is running.'); return}
   if(!confirm('Disconnect Dropbox on this device? Your local data and the cloud file will stay intact.')) return;
-  dbState={}; baseHash=null; baseRev=null; syncError=false; dirty=books.length>0; localStorage.removeItem(DB_KEY); updateSyncUI(); setSyncLog('Dropbox disconnected on this device. To fully revoke access, remove the app in your Dropbox account settings.');
+  clearConnectionNotice(); dbState={}; baseHash=null; baseRev=null; syncError=false; dirty=books.length>0; localStorage.removeItem(DB_KEY); updateSyncUI(); setSyncLog('Dropbox disconnected on this device. To fully revoke access, remove the app in your Dropbox account settings.');
 }
 function copyLibraryJson(){navigator.clipboard?.writeText(canonical(snapshot())).then(()=>setSyncLog('The library JSON was copied.')).catch(()=>setSyncLog('Clipboard copy is not supported in this browser.'))}
 function importPastedJson(){
