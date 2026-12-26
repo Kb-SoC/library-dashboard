@@ -223,7 +223,6 @@
         <button class="top-btn" type="button" onclick="scrollToId('seriesSection')">Series</button>
         <button class="top-btn" type="button" onclick="scrollToId('shelvesSection')">Shelves</button>
         <button class="top-btn outline-gold" type="button" onclick="openSyncPanel()">☁ Dropbox<span class="status-dot" aria-hidden="true"></span></button>
-        <button class="top-btn" type="button" onclick="chooseImport()">↑ Import</button>
         <button class="top-btn" type="button" onclick="openSettingsPanel()">⚙ Settings</button>
       </nav>
     </header>
@@ -277,7 +276,6 @@
           <button class="btn" type="button" id="gridBtn" onclick="setMode('grid')">▦ Card view</button>
           <button class="btn" type="button" id="listBtn" onclick="setMode('list')">☷ List view</button>
           <button class="btn" type="button" onclick="exportJson()">↓ Export backup</button>
-          <button class="btn" type="button" onclick="chooseImport()">↑ Import backup</button>
         </div>
       </div>
     </section>
@@ -334,7 +332,7 @@
         <h2>☁ Dropbox sync</h2>
         <button type="button" class="btn" onclick="closeSyncPanel()">✕</button>
       </div>
-      <small>Midnight Library v2.5 · <span id="syncCount">0</span> items</small>
+      <small>Midnight Library v2.6 · <span id="syncCount">0</span> items</small>
       <p id="syncStateText">Not connected</p><p class="muted">Last sync: <span id="syncLast">never</span></p>
       <div class="syncrow"><button class="btn primary" id="syncButton" onclick="syncNow(true)">Sync now</button><button class="btn" onclick="disconnectDropbox()">Disconnect</button></div>
       <hr><h3>Connect to Dropbox</h3>
@@ -353,7 +351,7 @@
         <h2 id="settingsTitle">⚙ Settings</h2>
         <button type="button" class="btn" aria-label="Close settings" onclick="closeSettingsPanel()">✕</button>
       </div>
-      <small>Midnight Library v2.5</small>
+      <small>Midnight Library v2.6</small>
       <h3>Library view</h3>
       <div class="syncrow">
         <button class="btn" id="settingsGrid" type="button" onclick="setMode('grid')">▦ Card view</button>
