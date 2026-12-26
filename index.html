@@ -167,6 +167,17 @@
     .synclog{white-space:pre-wrap;line-height:1.6;min-height:20px}.synclog:empty{display:none}
     .connection-notice{position:fixed;z-index:1200;top:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);pointer-events:none;text-align:center}
     .connection-notice:not(:empty){background:#163b2b;color:#d9f7e4;border:1px solid #599b73;border-radius:12px;padding:14px 20px;box-shadow:0 8px 30px #0008;font-weight:600;line-height:1.4}
+    .settingspanel h3{margin:18px 0 12px}
+    .settings-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .settings-more{margin-top:16px}
+    .settings-more summary{cursor:pointer;color:var(--accent-2);padding:8px 0}
+    .settings-more label{display:block;margin:12px 0 6px}
+    .settings-more textarea{display:block;margin:0 0 10px;resize:vertical}
+    .settingspanel #settingsLog:not(:empty){margin-top:12px}
+    .data-notice{top:auto;bottom:18px}
+    .data-notice:not(:empty){background:#203541;color:#efe6d3;border-color:#8caea2}
+    .panel-head>.btn{width:auto;flex:0 0 auto}
+    @media (max-width: 560px){.settings-buttons{grid-template-columns:1fr}}
     .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
 
     @media (max-width: 1100px){
@@ -212,7 +223,8 @@
         <button class="top-btn" type="button" onclick="scrollToId('seriesSection')">Series</button>
         <button class="top-btn" type="button" onclick="scrollToId('shelvesSection')">Shelves</button>
         <button class="top-btn outline-gold" type="button" onclick="openSyncPanel()">☁ Dropbox<span class="status-dot" aria-hidden="true"></span></button>
-        <button class="top-btn" type="button" onclick="openSyncPanel()">⚙ Settings</button>
+        <button class="top-btn" type="button" onclick="chooseImport()">↑ Import</button>
+        <button class="top-btn" type="button" onclick="openSettingsPanel()">⚙ Settings</button>
       </nav>
     </header>
 
@@ -265,9 +277,7 @@
           <button class="btn" type="button" id="gridBtn" onclick="setMode('grid')">▦ Card view</button>
           <button class="btn" type="button" id="listBtn" onclick="setMode('list')">☷ List view</button>
           <button class="btn" type="button" onclick="exportJson()">↓ Export backup</button>
-          <button class="btn" type="button" onclick="document.getElementById('importFile').click()">↑ Import backup</button>
-          <input id="importFile" type="file" accept=".json,application/json" hidden onchange="importJson(event)">
-          <button class="btn" type="button" onclick="resetDemo()">↺ Reset local library</button>
+          <button class="btn" type="button" onclick="chooseImport()">↑ Import backup</button>
         </div>
       </div>
     </section>
@@ -324,7 +334,7 @@
         <h2>☁ Dropbox sync</h2>
         <button type="button" class="btn" onclick="closeSyncPanel()">✕</button>
       </div>
-      <small>Midnight Library v2.4 · <span id="syncCount">0</span> items</small>
+      <small>Midnight Library v2.5 · <span id="syncCount">0</span> items</small>
       <p id="syncStateText">Not connected</p><p class="muted">Last sync: <span id="syncLast">never</span></p>
       <div class="syncrow"><button class="btn primary" id="syncButton" onclick="syncNow(true)">Sync now</button><button class="btn" onclick="disconnectDropbox()">Disconnect</button></div>
       <hr><h3>Connect to Dropbox</h3>
@@ -333,12 +343,42 @@
       <a id="dropboxAuthLink" class="sync-auth-link" target="_blank" rel="noopener noreferrer">Open Dropbox approval</a>
       <div id="codeArea" hidden><label for="dropboxAuthCode">Authorization code</label><input id="dropboxAuthCode" autocomplete="off"><button class="btn primary" onclick="finishDropboxAuth()">Confirm code</button></div>
       <div id="syncInfo" hidden></div>
-      <button class="btn" style="width:100%;text-align:left" onclick="exportJson()">Export JSON backup</button>
-      <details><summary>More backup options</summary><button class="btn" onclick="document.getElementById('importFile').click()">Import JSON file</button><button class="btn" onclick="copyLibraryJson()">Copy JSON</button><textarea id="syncPaste" rows="4"></textarea><button class="btn" onclick="importPastedJson()">Import pasted text</button></details>
       <div class="synclog" id="syncLog" role="status"></div>
     </section>
   </div>
 
+  <div class="syncoverlay" id="settingsOverlay" onclick="if(event.target===this)closeSettingsPanel()">
+    <section class="syncpanel settingspanel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="panel-head">
+        <h2 id="settingsTitle">⚙ Settings</h2>
+        <button type="button" class="btn" aria-label="Close settings" onclick="closeSettingsPanel()">✕</button>
+      </div>
+      <small>Midnight Library v2.5</small>
+      <h3>Library view</h3>
+      <div class="syncrow">
+        <button class="btn" id="settingsGrid" type="button" onclick="setMode('grid')">▦ Card view</button>
+        <button class="btn" id="settingsList" type="button" onclick="setMode('list')">☷ List view</button>
+      </div>
+      <hr>
+      <h3>Library data</h3>
+      <div class="settings-buttons">
+        <button class="btn primary" type="button" onclick="chooseImport()">↑ Import JSON file</button>
+        <button class="btn" type="button" onclick="exportJson()">↓ Export JSON backup</button>
+      </div>
+      <details class="settings-more">
+        <summary>More backup options</summary>
+        <button class="btn" type="button" onclick="copyLibraryJson()">Copy JSON</button>
+        <label for="syncPaste">Paste library JSON</label>
+        <textarea id="syncPaste" rows="4" placeholder="Paste JSON here"></textarea>
+        <button class="btn" type="button" onclick="importPastedJson()">Import pasted text</button>
+      </details>
+      <div class="synclog" id="settingsLog" role="status" aria-live="polite"></div>
+      <hr>
+      <button class="btn danger" type="button" onclick="resetDemo()">Reset local library</button>
+    </section>
+  </div>
+  <input id="importFile" type="file" accept=".json,application/json" hidden onchange="importJson(event)">
+  <div id="dataNotice" class="connection-notice data-notice" role="status" aria-live="polite" aria-atomic="true"></div>
   <div id="dropboxNotice" class="connection-notice" role="status" aria-live="polite" aria-atomic="true"></div>
 <script>
 const seed=[];
@@ -492,8 +532,14 @@ function render(){
   $('content').innerHTML = out || '<div class="empty section-card">No matching books were found.</div>';
   $('gridBtn').classList.toggle('primary', mode==='grid');
   $('listBtn').classList.toggle('primary', mode==='list');
+  updateSettingsView();
 }
 
+function updateSettingsView(){
+  for(const [id,value] of [['settingsGrid','grid'],['settingsList','list']]){
+    const btn=$(id); btn.classList.toggle('primary',mode===value); btn.setAttribute('aria-pressed',String(mode===value));
+  }
+}
 function setMode(nextMode){mode=nextMode; localStorage.setItem(MODE_KEY,mode); render()}
 function openModal(id){
   editing=id||null;
@@ -545,28 +591,41 @@ function addShelf(){
   shelves.push(name); updateSelects(); localSave(true); render();
 }
 function addToShelf(shelf){openModal(); $('shelfInput').value=shelf; $('bookType').value=shelf.toLowerCase().includes('manga')?'Manga / Manhwa':'Books';}
+let dataNoticeTimer;
+function setDataLog(msg){
+  $('settingsLog').textContent=msg;
+  if(!$('settingsOverlay').classList.contains('show')){
+    clearTimeout(dataNoticeTimer); $('dataNotice').textContent=msg;
+    dataNoticeTimer=setTimeout(()=>{$('dataNotice').textContent=''},6000);
+  }
+}
+function chooseImport(){$('importFile').click()}
+function openSettingsPanel(){
+  closeSyncPanel(); updateSettingsView(); $('settingsOverlay').classList.add('show');
+}
+function closeSettingsPanel(){$('settingsOverlay').classList.remove('show')}
 function exportJson(){
   const blob=new Blob([canonical(snapshot())],{type:'application/json'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob); a.download='midnight-library-backup.json'; a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-  setSyncLog('Backup exported.');
+  setDataLog('Backup exported.');
 }
 async function importJson(ev){
   const f=ev.target.files?.[0]; if(!f) return;
   try{
     const parsed=JSON.parse(await f.text()); if(!validLibrary(parsed)) throw Error('Invalid file format');
     if(!confirm('Import this backup and replace the local library?')) return;
-    const norm=normalizeLibrary(parsed); backupBeforeReplace(); books=norm.books; shelves=norm.shelves; updateSelects(); render(); localSave(true); setSyncLog(`Imported ${books.length} items.`);
+    const norm=normalizeLibrary(parsed); backupBeforeReplace(); books=norm.books; shelves=norm.shelves; updateSelects(); render(); localSave(true); setDataLog(`Imported ${books.length} items.`);
   }catch(e){alert('Import failed: '+e.message)} finally {ev.target.value=''}
 }
 function resetDemo(){
-  if(!confirm('Reset the local library on this device? This does not delete Dropbox data.')) return;
-  backupBeforeReplace(); books=[]; shelves=[...DEFAULT_SHELVES]; $('search').value=''; $('filterShelf').value=''; $('filterType').value=''; $('filterStatus').value=''; updateSelects(); render(); localSave(true); setSyncLog('Local library reset. Reload from Dropbox if needed.'); dbState.pullOnly=true; saveDbState();
+  if(!confirm('Reset the local library? If Dropbox is connected, this change may also sync to Dropbox. Export a backup before continuing.')) return;
+  backupBeforeReplace(); books=[]; shelves=[...DEFAULT_SHELVES]; $('search').value=''; $('filterShelf').value=''; $('filterType').value=''; $('filterStatus').value=''; updateSelects(); render(); localSave(true); setDataLog('Local library reset.'); dbState.pullOnly=true; saveDbState();
 }
 
 // Dropbox sync helpers
-function openSyncPanel(){$('syncAppKey').value=dbState.appKey||$('syncAppKey').value; $('syncOverlay').classList.add('show'); updateSyncUI()}
+function openSyncPanel(){closeSettingsPanel();$('syncAppKey').value=dbState.appKey||$('syncAppKey').value; $('syncOverlay').classList.add('show'); updateSyncUI()}
 function closeSyncPanel(){$('syncOverlay').classList.remove('show')}
 function authErrorMessage(payload,status){
   if(payload?.error_description) return payload.error_description;
@@ -702,13 +761,13 @@ function disconnectDropbox(){
   if(!confirm('Disconnect Dropbox on this device? Your local data and the cloud file will stay intact.')) return;
   clearConnectionNotice(); dbState={}; baseHash=null; baseRev=null; syncError=false; dirty=books.length>0; localStorage.removeItem(DB_KEY); updateSyncUI(); setSyncLog('Dropbox disconnected on this device. To fully revoke access, remove the app in your Dropbox account settings.');
 }
-function copyLibraryJson(){navigator.clipboard?.writeText(canonical(snapshot())).then(()=>setSyncLog('The library JSON was copied.')).catch(()=>setSyncLog('Clipboard copy is not supported in this browser.'))}
+function copyLibraryJson(){if(!navigator.clipboard){setDataLog('Clipboard copy is not supported in this browser.');return}navigator.clipboard.writeText(canonical(snapshot())).then(()=>setDataLog('The library JSON was copied.')).catch(()=>setDataLog('Clipboard copy is not supported in this browser.'))}
 function importPastedJson(){
   try{
     const parsed=JSON.parse($('syncPaste').value); if(!validLibrary(parsed)) throw Error('Invalid structure');
     if(!confirm('Import this JSON text and replace the local library?')) return;
-    const norm=normalizeLibrary(parsed); backupBeforeReplace(); books=norm.books; shelves=norm.shelves; updateSelects(); render(); localSave(true); setSyncLog('Imported '+books.length+' items from pasted JSON.');
-  }catch(e){setSyncLog('Import failed: '+e.message)}
+    const norm=normalizeLibrary(parsed); backupBeforeReplace(); books=norm.books; shelves=norm.shelves; updateSelects(); render(); localSave(true); setDataLog('Imported '+books.length+' items from pasted JSON.');
+  }catch(e){setDataLog('Import failed: '+e.message)}
 }
 
 
@@ -725,6 +784,7 @@ restoreLocal();
 updateSelects();
 render();
 updateSyncUI();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('settingsOverlay').classList.contains('show'))closeSettingsPanel();else if($('syncOverlay').classList.contains('show'))closeSyncPanel()}});
 window.addEventListener('online',()=>syncNow(false));
 window.addEventListener('focus',()=>syncNow(false));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden) syncNow(false)});
