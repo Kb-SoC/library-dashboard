@@ -6,10 +6,11 @@
   <title>The Midnight Library · Personal Book Dashboard</title>
   <meta name="theme-color" content="#0b1213">
   <link rel="manifest" href="./manifest.json">
-  <link rel="icon" type="image/x-icon" href="./favicon.ico?v=2.1">
-  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=2.1">
-  <link rel="apple-touch-icon" href="./icon-192.png?v=2.1">
+  <link rel="icon" type="image/x-icon" href="./favicon.ico?v=2.2">
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=2.2">
+  <link rel="apple-touch-icon" href="./icon-192.png?v=2.2">
   <style>
+    .bookcard[data-book]{cursor:pointer} .syncpanel{max-width:550px!important;background:linear-gradient(140deg,#203541,#192b39)!important;border-radius:14px!important} .syncpanel hr{border:0;border-top:1px solid #40515a;margin:20px 0} .syncpanel input{margin:8px 0} .syncpanel h3{font:1.4rem Georgia,serif;color:#efe6d3} .detail-summary{white-space:pre-wrap;line-height:1.65} .collection-row{display:block;width:100%;text-align:left;margin:8px 0} 
     @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
     :root{
       --bg:#081012;
@@ -94,7 +95,7 @@
 
     .mini-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:28px}
     .mini-stat{background:linear-gradient(180deg, rgba(18,31,40,.88), rgba(15,25,28,.92));border:1px solid rgba(113,146,155,.35);border-radius:12px;padding:18px 18px 16px;min-height:108px}
-    .mini-stat b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:2.15rem;color:#f4e7cc;line-height:1;margin-bottom:8px}
+    .mini-stat b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:2.25rem;color:#f4e7cc;line-height:1;margin-bottom:8px}
     .mini-stat small{font-size:1rem;color:#d7ddd6}
 
     .section-card{background:linear-gradient(180deg, rgba(16,27,29,.96), rgba(14,24,26,.95));border:1px solid rgba(102,132,136,.35);border-radius:18px;padding:18px 18px 16px;box-shadow:var(--shadow)}
@@ -220,9 +221,9 @@
         <p class="hero-copy">A home for every novel, volume, and beloved series on your shelves — with local storage, Dropbox sync, and room for your entire personal collection.</p>
         <div class="hero-actions">
           <button class="hero-btn primary" type="button" onclick="openModal()">✦ Add book</button>
-          <button class="hero-btn" type="button" onclick="scrollToId('catalogSection')">📚 Browse all books</button>
-          <button class="hero-btn" type="button" onclick="document.getElementById('importFile').click()">⬆ Import backup</button>
-          <button class="hero-btn" type="button" onclick="openSyncPanel()">☁ Dropbox sync</button>
+          <button class="hero-btn" type="button" onclick="showCollection('favorites')">♥ Favorite books</button>
+          <button class="hero-btn" type="button" onclick="showCollection('all')">📚 Browse all books</button>
+          <button class="hero-btn" type="button" onclick="randomReread()">☾ Random Reread</button>
         </div>
       </div>
       <div class="hero-right">
@@ -303,6 +304,7 @@
           <label>Series<input id="bookSeries" placeholder="For example: Solo Leveling"></label>
           <label>Volume number<input id="bookVol" min="1" type="number"></label>
           <label class="wide">Status<select id="bookStatus"><option>Unsorted</option><option>Unread</option><option>Currently Reading</option><option>Finished</option><option>Abandoned</option><option>Wishlist</option></select></label>
+          <label class="wide"><span><input id="bookFavorite" type="checkbox" style="width:auto"> Favorite book</span></label><label class="wide">Summary<textarea class="field" id="bookSummary" rows="5"></textarea></label><label class="wide">Reference link<input id="bookLink" type="url" placeholder="https://..."></label>
         </div>
         <div class="actions">
           <button id="deleteBtn" type="button" class="btn danger" onclick="deleteBook()">Delete</button>
@@ -313,44 +315,24 @@
     </div>
   </div>
 
+  <div class="modalbg" id="detailOverlay" onclick="if(event.target===this)closeDetails()"><section class="modal" role="dialog" aria-modal="true" aria-label="Book details"><div id="detailContent"></div></section></div>
   <div class="syncoverlay" id="syncOverlay" onclick="if(event.target===this)closeSyncPanel()">
     <section class="syncpanel" role="dialog" aria-modal="true" aria-label="Dropbox data and sync">
       <div class="panel-head">
         <h2>☁ Dropbox sync</h2>
         <button type="button" class="btn" onclick="closeSyncPanel()">✕</button>
       </div>
-      <p id="syncStateText">Not connected</p>
-      <small>Library version 2.1 · <span id="syncCount">0</span> items · Last sync: <span id="syncLast">never</span></small>
-      <hr>
-      <label for="syncAppKey">Dropbox App key (not the App secret)</label>
-      <input id="syncAppKey" autocomplete="off" spellcheck="false" placeholder="App key">
-      <div class="synchelper">This uses the same PKCE code flow as your other dashboards. No redirect URI is needed here.</div>
-      <div class="syncrow" style="margin-top:10px">
-        <button class="btn primary" type="button" onclick="startDropboxAuth()">1. Generate authorization link</button>
-        <a id="dropboxAuthLink" class="sync-auth-link" href="#" target="_blank" rel="noopener noreferrer">2. Open Dropbox approval</a>
-      </div>
-      <label for="dropboxAuthCode" style="margin-top:12px;display:block">3. Paste the one-time authorization code shown by Dropbox</label>
-      <input id="dropboxAuthCode" autocomplete="off" spellcheck="false" placeholder="Authorization code">
-      <div class="syncrow">
-        <button class="btn primary" type="button" onclick="finishDropboxAuth()">4. Confirm code</button>
-      </div>
-      <div class="synchelper">If the approval link does not appear, generate it again. Each code works only once.</div>
-      <div class="syncrow" style="margin-top:12px">
-        <button class="syncbutton" type="button" id="syncButton" onclick="syncNow(true)">☁ Dropbox · Disconnected</button>
-        <button class="btn" type="button" onclick="disconnectDropbox()">Disconnect Dropbox</button>
-      </div>
-      <div id="syncInfo" class="syncinfo" style="margin-top:8px">Local storage is active</div>
-      <small class="syncwarn">If the library changes both locally and in the cloud, the app will ask you what to keep instead of overwriting automatically. Do not upload your private JSON file to GitHub.</small>
-      <hr>
-      <div class="syncrow">
-        <button class="btn" type="button" onclick="exportJson()">Export JSON backup</button>
-        <button class="btn" type="button" onclick="document.getElementById('importFile').click()">Import JSON file</button>
-        <button class="btn" type="button" onclick="copyLibraryJson()">Copy JSON</button>
-      </div>
-      <textarea id="syncPaste" rows="4" placeholder="You can also paste a JSON backup here."></textarea>
-      <div class="syncrow">
-        <button class="btn" type="button" onclick="importPastedJson()">Import pasted text</button>
-      </div>
+      <small>Midnight Library v2.2 · <span id="syncCount">0</span> items</small>
+      <p id="syncStateText">Not connected</p><p class="muted">Last sync: <span id="syncLast">never</span></p>
+      <div class="syncrow"><button class="btn primary" id="syncButton" onclick="syncNow(true)">Sync now</button><button class="btn" onclick="disconnectDropbox()">Disconnect</button></div>
+      <hr><h3>Connect to Dropbox</h3><p class="muted">Use a Scoped access / App folder application with files.content.read and files.content.write permissions. Enter the App key only.</p>
+      <label for="syncAppKey">Dropbox App key</label><input id="syncAppKey" autocomplete="off" placeholder="App key">
+      <button class="btn" style="width:100%;text-align:left" onclick="startDropboxAuth()">Connect and get authorization code</button>
+      <a id="dropboxAuthLink" class="sync-auth-link" target="_blank" rel="noopener noreferrer">Open Dropbox approval</a>
+      <div id="codeArea" hidden><label for="dropboxAuthCode">Authorization code</label><input id="dropboxAuthCode" autocomplete="off"><button class="btn primary" onclick="finishDropboxAuth()">Confirm code</button></div>
+      <p class="muted">Private cloud file: /Apps/MidnightLibrary/library_data.json. Credentials stay in this browser, not in the repository.</p><div id="syncInfo" hidden></div>
+      <button class="btn" style="width:100%;text-align:left" onclick="exportJson()">Export JSON backup</button>
+      <details><summary>More backup options</summary><button class="btn" onclick="document.getElementById('importFile').click()">Import JSON file</button><button class="btn" onclick="copyLibraryJson()">Copy JSON</button><textarea id="syncPaste" rows="4"></textarea><button class="btn" onclick="importPastedJson()">Import pasted text</button></details>
       <div class="synclog" id="syncLog" role="status"></div>
       <p><small>Dropbox sync requires an HTTPS site such as GitHub Pages, an internet connection, and read/write permissions for the Dropbox app.</small></p>
     </section>
@@ -388,6 +370,8 @@ function normalizeStatus(s){return statusMap[s]||'Unsorted';}
 function titleShelfFallback(name,index){if(name) return name; return 'Shelf '+(index+1)}
 function normalizeBook(b){
   return {
+    ...b,
+    favorite:!!b.favorite, summary:String(b.summary||""), link:String(b.link||""),
     id:String(b.id||uid()),
     title:String(b.title||'').trim(),
     author:String(b.author||'').trim(),
@@ -411,7 +395,7 @@ function validLibrary(x){return x&&Array.isArray(x.books)&&Array.isArray(x.shelv
 function snapshot(){return {books,shelves}}
 function canonical(obj){return JSON.stringify(obj,null,2)}
 async function digestSnapshot(obj){const data=new TextEncoder().encode(canonical(obj));const buf=await crypto.subtle.digest('SHA-256',data);return [...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-function localSave(markDirty=true){localStorage.setItem(LIB_KEY,canonical(snapshot()));if(markDirty){dirty=true;dbState.dirty=true;saveDbState()}updateSyncUI()}
+function localSave(markDirty=true){localStorage.setItem(LIB_KEY,canonical(snapshot()));if(markDirty){dirty=true;dbState.dirty=true;saveDbState();queueSync()}updateSyncUI()}
 function loadDbState(){try{return JSON.parse(localStorage.getItem(DB_KEY)||'{}')||{}}catch(e){return {}}}
 function saveDbState(){localStorage.setItem(DB_KEY,JSON.stringify(dbState))}
 function backupBeforeReplace(){const old=localStorage.getItem(LIB_KEY); if(old) localStorage.setItem(LIB_KEY+'-backup-'+Date.now(),old)}
@@ -419,6 +403,7 @@ function setSyncLog(msg){const node=$('syncLog'); if(node) node.textContent=msg;
 function queueSync(){clearTimeout(syncTimer); syncTimer=setTimeout(()=>syncNow(false),1500)}
 
 function restoreLocal(){
+  dirty=!!dbState.dirty;
   try{
     const raw=localStorage.getItem(LIB_KEY);
     if(raw){const parsed=JSON.parse(raw); const norm=normalizeLibrary(parsed); books=norm.books; shelves=norm.shelves;}
@@ -481,7 +466,7 @@ function render(){
       out += `<div class="bookgrid ${mode==='list'?'listmode':''}">` + a.map(b => {
         const secondary = b.volume ? `Volume ${esc(b.volume)}` : esc(b.type);
         const seriesPill = b.series ? `<span class="pill secondary">${esc(b.series)}</span>` : '';
-        return `<article class="bookcard"><div class="book-top"><h4 class="book-title" dir="auto">${esc(b.title)}</h4><div class="author" dir="auto">${esc(b.author)||'Unknown author'}</div></div><div class="meta-list"><span class="pill">${esc(b.status)}</span>${seriesPill}</div><div class="bookfooter"><span class="muted">${secondary}</span><button class="tiny" type="button" onclick="editBook('${esc(b.id)}')">Edit ✎</button></div></article>`;
+        return `<article class="bookcard" tabindex="0" data-book="${esc(b.id)}"><div class="book-top"><h4 class="book-title" dir="auto">${esc(b.title)}</h4><div class="author" dir="auto">${esc(b.author)||'Unknown author'}</div></div><div class="meta-list"><span class="pill">${esc(b.status)}</span>${seriesPill}</div><div class="bookfooter"><span class="muted">${secondary}</span><button class="tiny" type="button" onclick="event.stopPropagation();editBook('${esc(b.id)}')">Edit ✎</button></div></article>`;
       }).join('') + `</div>`;
     } else {
       out += '<div class="empty">No books in this shelf match the current filters.</div>';
@@ -508,6 +493,7 @@ function setMode(nextMode){mode=nextMode; localStorage.setItem(MODE_KEY,mode); r
 function openModal(id){
   editing=id||null;
   const b=books.find(x=>x.id===id);
+  $("bookFavorite").checked=!!b?.favorite; $("bookSummary").value=b?.summary||""; $("bookLink").value=b?.link||"";
   $('modalTitle').textContent=b?'Edit book':'Add book';
   $('bookTitle').value=b?.title||'';
   $('bookAuthor').value=b?.author||'';
@@ -524,6 +510,8 @@ function closeModal(){$('modal').classList.remove('show')}
 function saveBook(ev){
   ev.preventDefault();
   const data=normalizeBook({
+    ...books.find(b=>b.id===editing),
+    favorite:$("bookFavorite").checked, summary:$("bookSummary").value, link:$("bookLink").value,
     id:editing||uid(),
     title:$('bookTitle').value,
     author:$('bookAuthor').value,
@@ -573,7 +561,7 @@ function resetDemo(){
 }
 
 // Dropbox sync helpers
-function openSyncPanel(){$('syncOverlay').classList.add('show'); updateSyncUI()}
+function openSyncPanel(){$('syncAppKey').value=dbState.appKey||$('syncAppKey').value; $('syncOverlay').classList.add('show'); updateSyncUI()}
 function closeSyncPanel(){$('syncOverlay').classList.remove('show')}
 function authErrorMessage(payload,status){
   if(payload?.error_description) return payload.error_description;
@@ -585,7 +573,7 @@ function updateSyncUI(forced){
   const status=forced || (syncBusy?'busy':syncError?'error':(!navigator.onLine?'pending':!dbState.refreshToken?'pending':dirty?'pending':dbState.lastSynced?'ok':'pending'));
   btn.className='syncbutton'+(status==='ok'?' ok':status==='busy'?' busy':status==='error'?' error':'');
   const labels={ok:'Synced',pending:(!navigator.onLine?'Offline':!dbState.refreshToken?'Disconnected':'Waiting to sync'),busy:'Syncing...',error:'Sync error'};
-  btn.textContent='☁ Dropbox · '+labels[status];
+  btn.textContent='Sync now'; document.querySelector('.status-dot').style.background=status==='ok'?'#61c27c':status==='error'?'#cc7a7a':'#c6a775';
   $('syncInfo').textContent = status==='ok' ? 'Local data matches the latest sync.' : labels[status];
   $('syncStateText').textContent = labels[status];
   $('syncCount').textContent = books.length;
@@ -605,7 +593,7 @@ async function startDropboxAuth(){
     const verifier=randomString(64); const challenge=b64url(await sha256(verifier));
     const authUrl='https://www.dropbox.com/oauth2/authorize?'+new URLSearchParams({client_id:key,response_type:'code',token_access_type:'offline',code_challenge_method:'S256',code_challenge:challenge});
     savePkceState({key,verifier,created:Date.now()});
-    const link=$('dropboxAuthLink'); link.href=authUrl; link.hidden=false; link.classList.add('visible'); $('dropboxAuthCode').value=''; syncError=false;
+    const link=$('dropboxAuthLink'); link.href=authUrl; link.hidden=false; link.classList.add('visible'); $('codeArea').hidden=false; $('dropboxAuthCode').value=''; syncError=false;
     setSyncLog('Authorization link is ready. Open Dropbox, approve the app, copy the code, and paste it here.'); updateSyncUI();
   }catch(e){syncError=true; setSyncLog('Could not create the authorization link: '+e.message); updateSyncUI('error')}
 }
@@ -622,7 +610,7 @@ async function finishDropboxAuth(){
     const r=await fetch('https://api.dropboxapi.com/oauth2/token',{method:'POST',body});
     const x=await r.json();
     if(!r.ok || !x.refresh_token) throw Error(authErrorMessage(x,r.status));
-    localStorage.removeItem(PKCE_KEY); $('dropboxAuthCode').value=''; $('dropboxAuthLink').hidden=true; $('dropboxAuthLink').classList.remove('visible');
+    localStorage.removeItem(PKCE_KEY); $('dropboxAuthCode').value=''; $('dropboxAuthLink').hidden=true; $('dropboxAuthLink').classList.remove('visible'); $('codeArea').hidden=true;
     dbState={...dbState,appKey:pending.key,refreshToken:x.refresh_token,baseHash:null,rev:null,lastSynced:null,dirty:true};
     baseHash=null; baseRev=null; dirty=true; saveDbState(); syncError=false;
     setSyncLog('Connection complete. Checking the cloud library...'); updateSyncUI();
@@ -645,7 +633,7 @@ async function cloudRead(token){
     throw Error('Dropbox download '+r.status+': '+raw.slice(0,240));
   }
   const meta=JSON.parse(r.headers.get('Dropbox-API-Result')||'{}');
-  const parsed=normalizeLibrary(JSON.parse(await r.text()));
+  const raw=JSON.parse(await r.text()); if(!validLibrary(raw)) throw Error("Invalid cloud library format"); const parsed=normalizeLibrary(raw);
   if(!meta.rev) throw Error('Dropbox did not return a file revision.');
   return {value:parsed,rev:meta.rev};
 }
@@ -663,8 +651,8 @@ async function syncNow(manual=false){
   if(syncBusy){rerun=true; return}
   if(!dbState.refreshToken || !navigator.onLine){ updateSyncUI(); if(manual) setSyncLog('Please connect Dropbox and make sure you are online.'); return; }
   syncBusy=true; syncError=false; updateSyncUI();
-  const initialHash=await digestSnapshot(snapshot());
   try{
+    const initialHash=await digestSnapshot(snapshot());
     const token=await getAccessToken();
     let cloud=await cloudRead(token);
     const local=snapshot(), localHash=await digestSnapshot(local), cloudHash=cloud?await digestSnapshot(cloud.value):null, hasBase=!!baseHash;
@@ -716,6 +704,16 @@ function importPastedJson(){
     const norm=normalizeLibrary(parsed); backupBeforeReplace(); books=norm.books; shelves=norm.shelves; updateSelects(); render(); localSave(true); setSyncLog('Imported '+books.length+' items from pasted JSON.');
   }catch(e){setSyncLog('Import failed: '+e.message)}
 }
+
+
+let rereadSeen=new Set();
+function closeDetails(){$('detailOverlay').classList.remove('show')}
+function detailButton(label,fn){const b=document.createElement('button');b.className='btn';b.textContent=label;b.onclick=fn;return b}
+function showDetails(id,random=false){const b=books.find(x=>x.id===id);if(!b)return;const c=$('detailContent');c.innerHTML=`<h2>${esc(b.title)}</h2><p>${esc(b.author||'Unknown author')}</p><p class="muted">${esc(b.shelf)} · ${esc(b.type)} · ${esc(b.status)}${b.series?' · '+esc(b.series):''}${b.volume?' · Volume '+esc(b.volume):''}</p><h3>Summary</h3><p class="detail-summary" id="detailSummary">${esc(b.summary||'No summary saved yet.')}</p><p id="lookupStatus" role="status"></p>`;const links=document.createElement('p');const a=document.createElement('a');a.textContent='Search Wikipedia';a.href='https://en.wikipedia.org/w/index.php?search='+encodeURIComponent(b.title+' '+b.author);a.target='_blank';a.rel='noopener noreferrer';links.append(a);if(/^https?:\/\//i.test(b.link)){const l=document.createElement('a');l.href=b.link;l.textContent=' · Saved reference';l.target='_blank';l.rel='noopener noreferrer';links.append(l)}c.append(links);const row=document.createElement('div');row.className='actions';row.append(detailButton(b.favorite?'Remove favorite':'♥ Add favorite',()=>{b.favorite=!b.favorite;localSave();render();showDetails(id,random)}),detailButton('Find summary',()=>lookupSummary(b)),detailButton('Edit',()=>{closeDetails();openModal(id)}));if(random)row.append(detailButton('Surprise me again',randomReread));row.append(detailButton('Close',closeDetails));c.append(row);$('detailOverlay').classList.add('show')}
+async function lookupSummary(b){const status=$('lookupStatus');status.textContent='Searching Google Books…';try{const r=await fetch('https://www.googleapis.com/books/v1/volumes?q='+encodeURIComponent('intitle:'+b.title+(b.author?' inauthor:'+b.author:''))+'&maxResults=5');if(!r.ok)throw Error('Search unavailable ('+r.status+')');const data=await r.json();const matches=(data.items||[]).filter(x=>x.volumeInfo?.description);if(!matches.length){status.textContent='No summary found. You can add one manually.';return}status.textContent='Choose a matching edition:';for(const x of matches){const v=x.volumeInfo;status.append(document.createElement('br'),detailButton(v.title+' — '+(v.authors||[]).join(', '),()=>{if(!books.includes(b))return;b.summary=v.description;b.link=v.infoLink||b.link;localSave();showDetails(b.id)}))}}catch(e){status.textContent=e.message}}
+function showCollection(kind){const c=$('detailContent');const list=books.filter(b=>kind!=='favorites'||b.favorite).sort((a,b)=>a.title.localeCompare(b.title,'en',{numeric:true,sensitivity:'base'}));c.innerHTML=`<h2>${kind==='favorites'?'Favorite books':'All books · A–Z'}</h2><p class="muted">${list.length} entries</p>`;for(const b of list){const btn=detailButton(b.title+' — '+(b.author||'Unknown author'),()=>showDetails(b.id));btn.classList.add('collection-row');c.append(btn)}c.append(detailButton('Close',closeDetails));$('detailOverlay').classList.add('show')}
+function randomReread(){const pool=books.filter(b=>b.status==='Finished');if(!pool.length){alert('Mark books as Finished to use Random Reread.');return}let available=pool.filter(b=>!rereadSeen.has(b.id));if(!available.length){rereadSeen.clear();available=pool}const b=available[Math.floor(Math.random()*available.length)];rereadSeen.add(b.id);showDetails(b.id,true)}
+$('content').addEventListener('click',e=>{const card=e.target.closest('[data-book]');if(card&&!e.target.closest('button'))showDetails(card.dataset.book)});$('content').addEventListener('keydown',e=>{if(e.target.matches('[data-book]')&&['Enter',' '].includes(e.key)){e.preventDefault();showDetails(e.target.dataset.book)}});
 
 restoreLocal();
 updateSelects();
