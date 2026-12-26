@@ -178,6 +178,41 @@
     .data-notice:not(:empty){background:#203541;color:#efe6d3;border-color:#8caea2}
     .panel-head>.btn{width:auto;flex:0 0 auto}
     @media (max-width: 560px){.settings-buttons{grid-template-columns:1fr}}
+    .import-review-panel{width:min(880px,100%);max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
+    .import-review-panel .panel-head{flex-shrink:0;margin:0}
+    .import-review-panel h2{margin:0}
+    .import-review-panel #importSummary{margin:12px 0;color:var(--accent-2);font-weight:600}
+    .import-review-list{overflow:auto;min-height:0;padding-right:4px;overscroll-behavior:contain}
+    .import-review-card{border:1px solid rgba(140,174,162,.30);border-radius:12px;padding:14px;margin:0 0 10px;background:#132124;overflow-wrap:anywhere}
+    .import-card-head{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:8px}
+    .import-review-card h3{margin:3px 0 8px;font-size:1.15rem;color:#f6ead1}
+    .import-kind{font-size:.82rem;color:var(--accent-2)}
+    .import-choice{max-width:220px;min-height:42px;padding:8px}
+    .import-diff-head,.import-diff-row{display:grid;grid-template-columns:minmax(80px,.65fr) minmax(0,1fr) minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid #354449;white-space:pre-wrap}
+    .import-diff-head{color:var(--accent-2);font-size:.8rem}
+    .import-diff-row{font-size:.88rem}
+    .import-diff-row b{color:#e1cfaa}
+    .import-diff-row span:last-child{color:#b4d8c8}
+    .import-version{font-size:.88rem;white-space:pre-wrap;line-height:1.6;padding:8px 0}
+    .import-variant h4{margin:10px 0;color:#d9c69d}
+    .import-variant summary,.import-review-card summary{cursor:pointer}
+    .import-shelf{display:block;margin:10px 0}
+    .import-review-panel .actions{flex-shrink:0;margin-top:12px}
+    .import-review-panel button:disabled{opacity:.45;cursor:default}
+    #importReviewMessage:not(:empty){color:#e1c998;margin:6px 0}
+    @media(max-width:560px){.import-card-head{align-items:stretch;flex-direction:column}.import-choice{max-width:none}.import-diff-head,.import-diff-row{grid-template-columns:minmax(60px,.6fr) minmax(0,1fr) minmax(0,1fr);gap:7px;font-size:.78rem}.import-review-panel{padding:14px}.import-review-panel .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.import-review-panel .actions button{padding:10px 6px}}
+    .book-reading-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+    .reading-stat{min-width:0;border:1px solid rgba(140,174,162,.30);background:#132124;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+    .reading-stat span,.reading-stat label{font-size:.84rem;color:var(--accent-2)}
+    .reading-stat strong{font-size:1.2rem;color:#f6ead1}
+    .reading-stat .chapter-done{color:#a3e6b8}
+    .chapter-done-form{min-height:42px;padding:12px 14px;border-radius:12px;background:#163b2b;color:#a3e6b8;border:1px solid #599b73;font-weight:600}
+    .chapter-done-form[hidden]{display:none}
+    .reading-stat input{width:100%;min-width:0;padding:8px;border:1px solid #536b70;background:#0b1720;color:#f2eedf;border-radius:8px}
+    .chapter-quick-form{display:flex;flex-direction:column;gap:8px}
+    .chapter-quick-form .btn{min-height:36px;padding:7px 10px;font-size:.83rem}
+    #chapterFeedback:not(:empty){font-size:.82rem;color:var(--accent-2)}
+    @media(max-width:560px){.book-reading-details{grid-template-columns:repeat(2,minmax(0,1fr))}.reading-stat.chapter-quick-stat{grid-column:1/-1}.chapter-quick-form{display:grid;grid-template-columns:1fr auto;align-items:center}.chapter-quick-form #chapterFeedback{grid-column:1/-1}}
     .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
 
     @media (max-width: 1100px){
@@ -313,8 +348,11 @@
           <label>Format<select id="bookType"><option>Books</option><option>Manga / Manhwa</option></select></label>
           <label>Series<input id="bookSeries" placeholder="For example: Solo Leveling"></label>
           <label>Volume number<input id="bookVol" min="1" type="number"></label>
-          <label class="wide">Status<select id="bookStatus"><option>Unsorted</option><option>Unread</option><option>Currently Reading</option><option>Finished</option><option>Abandoned</option><option>Wishlist</option></select></label>
-          <label class="wide"><span><input id="bookFavorite" type="checkbox" style="width:auto"> Favorite book</span></label><label class="wide">Summary<textarea class="field" id="bookSummary" rows="5"></textarea></label><label class="wide">Reference link<input id="bookLink" type="url" placeholder="https://..."></label>
+          <label>Page count<input id="bookPages" type="number" min="1" step="1" placeholder="Optional"></label>
+          <label>Total chapters<input id="bookChapters" type="number" min="1" step="1" placeholder="Optional"></label>
+          <label>Current chapter<input id="bookCurrentChapter" type="number" min="0" step="1" placeholder="Optional"><span id="bookChapterDone" class="chapter-done-form" hidden>✓ Done</span></label>
+          <label class="wide">Status<select id="bookStatus" onchange="updateChapterForm()"><option>Unsorted</option><option>Unread</option><option>Currently Reading</option><option>Finished</option><option>Abandoned</option><option>Wishlist</option></select></label>
+          <label class="wide"><span><input id="bookFavorite" type="checkbox" style="width:auto"> Favorite book</span></label><label class="wide">Summary<textarea class="field" id="bookSummary" rows="5"></textarea></label><label class="wide">Further reading link<input id="bookLink" type="url" placeholder="https://..."></label>
         </div>
         <div class="actions">
           <button id="deleteBtn" type="button" class="btn danger" onclick="deleteBook()">Delete</button>
@@ -332,7 +370,7 @@
         <h2>☁ Dropbox sync</h2>
         <button type="button" class="btn" onclick="closeSyncPanel()">✕</button>
       </div>
-      <small>Midnight Library v2.6 · <span id="syncCount">0</span> items</small>
+      <small>Midnight Library v2.10 · <span id="syncCount">0</span> items</small>
       <p id="syncStateText">Not connected</p><p class="muted">Last sync: <span id="syncLast">never</span></p>
       <div class="syncrow"><button class="btn primary" id="syncButton" onclick="syncNow(true)">Sync now</button><button class="btn" onclick="disconnectDropbox()">Disconnect</button></div>
       <hr><h3>Connect to Dropbox</h3>
@@ -351,7 +389,7 @@
         <h2 id="settingsTitle">⚙ Settings</h2>
         <button type="button" class="btn" aria-label="Close settings" onclick="closeSettingsPanel()">✕</button>
       </div>
-      <small>Midnight Library v2.6</small>
+      <small>Midnight Library v2.10</small>
       <h3>Library view</h3>
       <div class="syncrow">
         <button class="btn" id="settingsGrid" type="button" onclick="setMode('grid')">▦ Card view</button>
@@ -373,6 +411,16 @@
       <div class="synclog" id="settingsLog" role="status" aria-live="polite"></div>
       <hr>
       <button class="btn danger" type="button" onclick="resetDemo()">Reset local library</button>
+    </section>
+  </div>
+  <div class="modalbg" id="importReviewOverlay" onclick="if(event.target===this)closeImportReview()">
+    <section class="modal import-review-panel" role="dialog" aria-modal="true" aria-labelledby="importReviewTitle">
+      <div class="panel-head"><h2 id="importReviewTitle" tabindex="-1">Review backup import</h2><button class="btn" type="button" aria-label="Close import review" onclick="closeImportReview()">✕</button></div>
+      <p class="muted">New books are selected by default. Existing books stay unchanged unless you choose backup details. Books missing from the backup are never removed.</p>
+      <p id="importSummary" role="status"></p>
+      <p id="importReviewMessage" role="status"></p>
+      <div id="importReviewList" class="import-review-list"></div>
+      <div class="actions"><button class="btn" type="button" onclick="closeImportReview()">Leave as is</button><button class="btn primary" id="importApply" type="button" onclick="confirmImportReview()">Apply selected changes</button></div>
     </section>
   </div>
   <input id="importFile" type="file" accept=".json,application/json" hidden onchange="importJson(event)">
@@ -406,11 +454,31 @@ const statusMap={'לא סומן':'Unsorted','לא נקרא':'Unread','קוראת
 
 function normalizeShelfName(s){return shelfMap[s]||String(s||'').trim()||'Shelf';}
 function normalizeType(t){return typeMap[t]||'Books';}
-function normalizeStatus(s){return statusMap[s]||'Unsorted';}
+function normalizeStatus(s){if(['finished','done','completed','read'].includes(String(s??'').trim().toLowerCase()))return 'Finished';return statusMap[s]||'Unsorted';}
 function titleShelfFallback(name,index){if(name) return name; return 'Shelf '+(index+1)}
+const readingCountAliases={
+  pageCount:['pages','page_count','pageNumber','page_number','page number','page count','numberOfPages','number_of_pages','totalPages','total_pages'],
+  chapterCount:['chapters','chapter_count','chapterNumber','chapter_number','chapter number','chapter count','numberOfChapters','number_of_chapters','totalChapters','total_chapters'],
+  currentChapter:['current_chapter','current chapter','chapterProgress','chapter_progress']
+};
+function normalizeReadingCount(value,min=1){
+  if((typeof value!=='number'&&typeof value!=='string')||String(value).trim()==='')return null;
+  const n=Number(value);
+  return Number.isSafeInteger(n)&&n>=min?n:null;
+}
+function normalizeReadingFields(book){
+  const result={...book};
+  for(const [key,aliases] of Object.entries(readingCountAliases)){
+    const source=[key,...aliases].find(k=>Object.prototype.hasOwnProperty.call(book,k));
+    if(source!==undefined)result[key]=normalizeReadingCount(book[source],key==='currentChapter'?0:1);
+    for(const alias of aliases)delete result[alias];
+  }
+  if(normalizeStatus(book.status)==='Finished'&&result.chapterCount!=null)result.currentChapter=result.chapterCount;
+  return result;
+}
 function normalizeBook(b){
   return {
-    ...b,
+    ...normalizeReadingFields(b),
     favorite:!!b.favorite, summary:String(b.summary||""), link:String(b.link||""),
     id:String(b.id||uid()),
     title:String(b.title||'').trim(),
@@ -539,6 +607,12 @@ function updateSettingsView(){
   }
 }
 function setMode(nextMode){mode=nextMode; localStorage.setItem(MODE_KEY,mode); render()}
+function updateChapterForm(){
+  const finished=$('bookStatus').value==='Finished';
+  const input=$('bookCurrentChapter');
+  input.disabled=finished;input.hidden=finished;
+  $('bookChapterDone').hidden=!finished;
+}
 function openModal(id){
   editing=id||null;
   const b=books.find(x=>x.id===id);
@@ -549,7 +623,11 @@ function openModal(id){
   $('bookType').value=b?.type||'Books';
   $('bookSeries').value=b?.series||'';
   $('bookVol').value=b?.volume||'';
+  $('bookPages').value=b?.pageCount??'';
+  $('bookChapters').value=b?.chapterCount??'';
+  $('bookCurrentChapter').value=b?.currentChapter??'';
   $('bookStatus').value=b?.status||'Unsorted';
+  updateChapterForm();
   $('shelfInput').value=b?.shelf||shelves[0];
   $('deleteBtn').style.display=b?'inline-flex':'none';
   $('modal').classList.add('show');
@@ -558,8 +636,19 @@ function openModal(id){
 function closeModal(){$('modal').classList.remove('show')}
 function saveBook(ev){
   ev.preventDefault();
+  const previous=books.find(b=>b.id===editing);
+  const readingFields={};
+  for(const [key,id] of [['pageCount','bookPages'],['chapterCount','bookChapters'],['currentChapter','bookCurrentChapter']]){
+    const raw=$(id).value;
+    // Do not manufacture empty fields for old records; an explicitly cleared value is saved as null.
+    if(raw!==''||Object.prototype.hasOwnProperty.call(previous||{},key))
+      readingFields[key]=normalizeReadingCount(raw,key==='currentChapter'?0:1);
+  }
+  if($('bookStatus').value!=='Finished'&&readingFields.chapterCount!=null&&readingFields.currentChapter!=null&&readingFields.currentChapter>readingFields.chapterCount){
+    alert('Current chapter cannot exceed the total number of chapters.');return;
+  }
   const data=normalizeBook({
-    ...books.find(b=>b.id===editing),
+    ...previous,...readingFields,
     favorite:$("bookFavorite").checked, summary:$("bookSummary").value, link:$("bookLink").value,
     id:editing||uid(),
     title:$('bookTitle').value,
@@ -609,12 +698,165 @@ function exportJson(){
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   setDataLog('Backup exported.');
 }
+// Backup imports are reviewed before any local or cloud changes are made.
+let importReview=null;
+const importFieldLabels={title:'Title',author:'Author',shelf:'Shelf',type:'Format',series:'Series',volume:'Volume',pageCount:'Page count',chapterCount:'Total chapters',currentChapter:'Current chapter',status:'Reading status',favorite:'Favorite',summary:'Summary',link:'Further reading'};
+function importIdentityText(value){return String(value??'').normalize('NFKC').toLocaleLowerCase('en').replace(/[\p{P}\s]+/gu,' ').trim()}
+function importStable(value){
+  if(Array.isArray(value))return value.map(importStable);
+  if(value&&typeof value==='object')return Object.fromEntries(Object.keys(value).sort().map(k=>[k,importStable(value[k])]));
+  return value;
+}
+function importEqual(a,b){return JSON.stringify(importStable(a))===JSON.stringify(importStable(b))}
+function importComparable(book){
+  const {id,originalPosition,...details}=book;
+  return details;
+}
+function importUpdated(local,incoming){return normalizeReadingFields({...local,...incoming,id:local.id,originalPosition:local.originalPosition})}
+function importDifferences(local,incoming){
+  const a=importComparable(local),b=importComparable(importUpdated(local,incoming));
+  return [...new Set([...Object.keys(a),...Object.keys(b)])].filter(k=>!importEqual(a[k],b[k])).sort((x,y)=>{
+    const order=Object.keys(importFieldLabels),ix=order.indexOf(x),iy=order.indexOf(y);
+    return (ix<0?100:ix)-(iy<0?100:iy)||x.localeCompare(y);
+  }).map(k=>({key:k,current:a[k],incoming:b[k]}));
+}
+function buildImportPlan(current,incoming){
+  const entries=[...current.books.map((book,index)=>({book,index,local:true})),...incoming.books.map((book,index)=>({book,index,local:false}))];
+  const parent=entries.map((_,i)=>i);
+  const root=i=>{while(parent[i]!==i){parent[i]=parent[parent[i]];i=parent[i]}return i};
+  const join=(i,j)=>{const a=root(i),b=root(j);if(a!==b)parent[b]=a};
+  const ids=new Map(),names=new Map();
+  entries.forEach(({book},i)=>{
+    if(book.id){if(ids.has(book.id))join(i,ids.get(book.id));else ids.set(book.id,i)}
+    const title=importIdentityText(book.title);
+    if(!title)return;
+    const key=JSON.stringify([title,book.volume??null]);
+    const author=importIdentityText(book.author);
+    const bucket=names.get(key)||[];
+    for(const j of bucket){
+      const other=importIdentityText(entries[j].book.author);
+      if(!author||!other||author===other)join(i,j);
+    }
+    bucket.push(i);names.set(key,bucket);
+  });
+  const groups=new Map();
+  entries.forEach((e,i)=>{const key=root(i);if(!groups.has(key))groups.set(key,{local:[],incoming:[]});groups.get(key)[e.local?'local':'incoming'].push(e)});
+  const rows=[],duplicates=[];
+  for(const group of groups.values()){
+    if(!group.incoming.length)continue;
+    const locals=group.local, versions=[];
+    if(locals.length>1){
+      rows.push({kind:'ambiguous',locals:locals.map(x=>x.book),versions:group.incoming.map(x=>x.book)});
+      continue;
+    }
+    const local=locals[0];
+    for(const {book} of group.incoming){
+      if(local&&!importDifferences(local.book,book).length){duplicates.push(book.title);continue}
+      const details=importComparable(local?importUpdated(local.book,book):book);
+      if(versions.some(v=>importEqual(importComparable(local?importUpdated(local.book,v):v),details))){duplicates.push(book.title);continue}
+      versions.push(book);
+    }
+    if(!versions.length)continue;
+    rows.push({kind:local?'conflict':versions.length===1?'new':'new-conflict',local:local?.book,index:local?.index,versions});
+  }
+  return {rows,duplicates,newShelves:incoming.shelves.filter(s=>!current.shelves.includes(s))};
+}
+function applyImportPlan(current,plan,choices,shelfChoices){
+  const nextBooks=current.books.slice(),nextShelves=current.shelves.slice();
+  const usedIds=new Set(nextBooks.map(b=>b.id));
+  let added=0,updated=0;
+  plan.rows.forEach((row,i)=>{
+    const choice=choices[i];
+    if(row.kind==='ambiguous'||!Number.isInteger(choice)||choice<0||choice>=row.versions.length)return;
+    const incoming=row.versions[choice];
+    if(row.kind==='conflict'){nextBooks[row.index]=importUpdated(row.local,incoming);updated++}
+    else {
+      let id=incoming.id;
+      while(!id||usedIds.has(id))id=uid();
+      usedIds.add(id);nextBooks.push({...incoming,id});added++;
+    }
+  });
+  for(const name of shelfChoices)if(plan.newShelves.includes(name)&&!nextShelves.includes(name))nextShelves.push(name);
+  for(const b of nextBooks)if(!nextShelves.includes(b.shelf))nextShelves.push(b.shelf);
+  return {books:nextBooks,shelves:nextShelves,added,updated,shelvesAdded:nextShelves.length-current.shelves.length};
+}
+function importValue(value){
+  if(value===undefined||value===null||value==='')return '—';
+  if(typeof value==='boolean')return value?'Yes':'No';
+  return typeof value==='object'?JSON.stringify(value):String(value);
+}
+function importBookLine(book){return [book.author||'Unknown author',book.volume!=null?'Volume '+book.volume:'',book.shelf,book.status].filter(Boolean).join(' · ')}
+function importDiffMarkup(local,version){
+  const diffs=importDifferences(local,version);
+  return '<div class="import-diff"><div class="import-diff-head"><span>Field</span><span>Current library</span><span>Backup</span></div>'+
+    diffs.map(d=>'<div class="import-diff-row"><b>'+esc(importFieldLabels[d.key]||d.key)+'</b><span>'+esc(importValue(d.current))+'</span><span>'+esc(importValue(d.incoming))+'</span></div>').join('')+'</div>';
+}
+function importVersionMarkup(book){
+  return '<div class="import-version">'+Object.keys(importFieldLabels).filter(k=>book[k]!==undefined&&book[k]!==null&&book[k]!=='').map(k=>'<div><b>'+esc(importFieldLabels[k])+':</b> '+esc(importValue(book[k]))+'</div>').join('')+'</div>';
+}
+function renderImportReview(message=''){
+  const {plan}=importReview;
+  const newCount=plan.rows.filter(r=>r.kind==='new').length;
+  const conflictCount=plan.rows.filter(r=>r.kind==='conflict'||r.kind==='new-conflict').length;
+  const ambiguousCount=plan.rows.filter(r=>r.kind==='ambiguous').length;
+  $('importSummary').textContent=[newCount+' new',conflictCount+' with differences',plan.duplicates.length+' duplicate'+(plan.duplicates.length===1?'':'s')+' skipped',...(ambiguousCount?[ambiguousCount+' ambiguous']:[])].join(' · ');
+  $('importReviewMessage').textContent=message;
+  const rows=plan.rows.map((row,i)=>{
+    const title=esc(row.local?.title||row.versions[0].title);
+    if(row.kind==='ambiguous')return '<article class="import-review-card"><h3>'+title+'</h3><p class="import-kind">Multiple matching books already exist — skipped to avoid changing the wrong copy.</p><details><summary>Matching titles</summary>'+row.locals.map(b=>'<p>'+esc(b.title)+' — '+esc(importBookLine(b))+'</p>').join('')+'</details></article>';
+    const isNew=row.kind==='new',newConflict=row.kind==='new-conflict';
+    const label=isNew?'New book':newConflict?'Different versions in backup':'Conflicting details';
+    let details='';
+    if(row.kind==='conflict')details=row.versions.map((v,j)=>'<div class="import-variant">'+(row.versions.length>1?'<h4>Backup version '+(j+1)+'</h4>':'')+importDiffMarkup(row.local,v)+'</div>').join('');
+    else if(newConflict)details=row.versions.map((v,j)=>'<details class="import-variant"><summary>Backup version '+(j+1)+' — '+esc(importBookLine(v))+'</summary>'+importVersionMarkup(v)+'</details>').join('');
+    else details='<p class="muted">'+esc(importBookLine(row.versions[0]))+'</p>';
+    const options='<option value="-1"'+(!isNew?' selected':'')+'>'+(row.kind==='conflict'?'Keep current book':'Skip this book')+'</option>'+row.versions.map((v,j)=>'<option value="'+j+'"'+(isNew?' selected':'')+'>'+(row.kind==='conflict'?'Use backup details':'Add book')+(row.versions.length>1?' — version '+(j+1):'')+'</option>').join('');
+    return '<article class="import-review-card"><div class="import-card-head"><div><span class="import-kind">'+label+'</span><h3>'+title+'</h3></div><select class="field import-choice" aria-label="'+esc('Decision for '+(row.local?.title||row.versions[0].title))+'" data-review-row="'+i+'">'+options+'</select></div>'+details+'</article>';
+  });
+  if(plan.newShelves.length)rows.unshift('<article class="import-review-card"><h3>New shelves</h3><p class="muted">Shelves needed by selected books are added automatically.</p>'+plan.newShelves.map((s,i)=>'<label class="import-shelf"><input type="checkbox" data-review-shelf="'+i+'" checked> '+esc(s)+'</label>').join('')+'</article>');
+  if(plan.duplicates.length)rows.push('<details class="import-review-card"><summary>'+plan.duplicates.length+' identical duplicate'+(plan.duplicates.length===1?'':'s')+' skipped</summary><ul>'+plan.duplicates.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></details>');
+  $('importReviewList').innerHTML=rows.join('')||'<p class="muted">No changes found. Your library stays as it is.</p>';
+  $('importApply').disabled=!plan.rows.some(r=>r.kind!=='ambiguous')&&!plan.newShelves.length;
+}
+function openImportReview(parsed){
+  if(!validLibrary(parsed)||parsed.books.some(b=>!b||typeof b!=='object'||Array.isArray(b)||!String(b.title||'').trim()))throw Error('Invalid backup: every book must have a title');
+  const incoming=normalizeLibrary(parsed);
+  importReview={incoming,base:canonical(snapshot()),plan:buildImportPlan(snapshot(),incoming)};
+  closeSettingsPanel(); $('importReviewOverlay').classList.add('show');
+  renderImportReview();
+  $('importReviewTitle').focus();
+}
+function closeImportReview(message='Import cancelled. Your library was not changed.'){
+  importReview=null;$('importReviewOverlay').classList.remove('show');openSettingsPanel();setDataLog(message);
+}
+function confirmImportReview(){
+  if(!importReview)return;
+  if(syncBusy){$('importReviewMessage').textContent='Dropbox is syncing. Wait for it to finish, then apply your choices.';return}
+  const current=snapshot();
+  if(canonical(current)!==importReview.base){
+    importReview.base=canonical(current);importReview.plan=buildImportPlan(current,importReview.incoming);
+    renderImportReview('Your library changed while reviewing. Please check the refreshed choices before applying.');return;
+  }
+  const choices=importReview.plan.rows.map(()=>-1);
+  $('importReviewList').querySelectorAll('[data-review-row]').forEach(e=>choices[Number(e.dataset.reviewRow)]=Number(e.value));
+  const shelfChoices=[...$('importReviewList').querySelectorAll('[data-review-shelf]:checked')].map(e=>importReview.plan.newShelves[Number(e.dataset.reviewShelf)]);
+  const next=applyImportPlan(current,importReview.plan,choices,shelfChoices);
+  if(!next.added&&!next.updated&&!next.shelvesAdded){closeImportReview('No changes applied. Your library was not changed.');return}
+  try{
+    backupBeforeReplace();
+    // Persist the selected merge before updating the view or scheduling sync.
+    localStorage.setItem(LIB_KEY,canonical({books:next.books,shelves:next.shelves}));
+  }catch(e){$('importReviewMessage').textContent='Could not save the import: '+e.message;return}
+  books=next.books;shelves=next.shelves;
+  updateSelects();render();localSave(true);
+  closeImportReview('Import complete: '+next.added+' added, '+next.updated+' updated, '+next.shelvesAdded+' new shelves. Existing unselected books were kept.');
+}
+
 async function importJson(ev){
   const f=ev.target.files?.[0]; if(!f) return;
   try{
-    const parsed=JSON.parse(await f.text()); if(!validLibrary(parsed)) throw Error('Invalid file format');
-    if(!confirm('Import this backup and replace the local library?')) return;
-    const norm=normalizeLibrary(parsed); backupBeforeReplace(); books=norm.books; shelves=norm.shelves; updateSelects(); render(); localSave(true); setDataLog(`Imported ${books.length} items.`);
+    const parsed=JSON.parse(await f.text());
+    openImportReview(parsed);
   }catch(e){alert('Import failed: '+e.message)} finally {ev.target.value=''}
 }
 function resetDemo(){
@@ -762,9 +1004,8 @@ function disconnectDropbox(){
 function copyLibraryJson(){if(!navigator.clipboard){setDataLog('Clipboard copy is not supported in this browser.');return}navigator.clipboard.writeText(canonical(snapshot())).then(()=>setDataLog('The library JSON was copied.')).catch(()=>setDataLog('Clipboard copy is not supported in this browser.'))}
 function importPastedJson(){
   try{
-    const parsed=JSON.parse($('syncPaste').value); if(!validLibrary(parsed)) throw Error('Invalid structure');
-    if(!confirm('Import this JSON text and replace the local library?')) return;
-    const norm=normalizeLibrary(parsed); backupBeforeReplace(); books=norm.books; shelves=norm.shelves; updateSelects(); render(); localSave(true); setDataLog('Imported '+books.length+' items from pasted JSON.');
+    const parsed=JSON.parse($('syncPaste').value);
+    openImportReview(parsed);
   }catch(e){setDataLog('Import failed: '+e.message)}
 }
 
@@ -772,7 +1013,26 @@ function importPastedJson(){
 let rereadSeen=new Set();
 function closeDetails(){$('detailOverlay').classList.remove('show')}
 function detailButton(label,fn){const b=document.createElement('button');b.className='btn';b.textContent=label;b.onclick=fn;return b}
-function showDetails(id,random=false){const b=books.find(x=>x.id===id);if(!b)return;const c=$('detailContent');c.innerHTML=`<h2>${esc(b.title)}</h2><p>${esc(b.author||'Unknown author')}</p><p class="muted">${esc(b.shelf)} · ${esc(b.type)} · ${esc(b.status)}${b.series?' · '+esc(b.series):''}${b.volume?' · Volume '+esc(b.volume):''}</p><h3>Summary</h3><p class="detail-summary" id="detailSummary">${esc(b.summary||'No summary saved yet.')}</p><p id="lookupStatus" role="status"></p>`;const links=document.createElement('p');const a=document.createElement('a');a.textContent='Search Wikipedia';a.href='https://en.wikipedia.org/w/index.php?search='+encodeURIComponent(b.title+' '+b.author);a.target='_blank';a.rel='noopener noreferrer';links.append(a);if(/^https?:\/\//i.test(b.link)){const l=document.createElement('a');l.href=b.link;l.textContent=' · Saved reference';l.target='_blank';l.rel='noopener noreferrer';links.append(l)}c.append(links);const row=document.createElement('div');row.className='actions';row.append(detailButton(b.favorite?'Remove favorite':'♥ Add favorite',()=>{b.favorite=!b.favorite;localSave();render();showDetails(id,random)}),detailButton('Find summary',()=>lookupSummary(b)),detailButton('Edit',()=>{closeDetails();openModal(id)}));if(random)row.append(detailButton('Surprise me again',randomReread));row.append(detailButton('Close',closeDetails));c.append(row);$('detailOverlay').classList.add('show')}
+function readingDetailsMarkup(book){
+  return '<section class="book-reading-details" aria-label="Reading details">'+
+    '<div class="reading-stat"><span>Page count</span><strong>'+esc(book.pageCount??'Not set')+'</strong></div>'+
+    '<div class="reading-stat"><span>Total chapters</span><strong>'+esc(book.chapterCount??'Not set')+'</strong></div>'+
+    (book.status==='Finished'
+      ?'<div class="reading-stat chapter-quick-stat"><span>Current chapter</span><strong class="chapter-done">✓ Done</strong></div>'
+      :'<div class="reading-stat chapter-quick-stat"><label for="detailCurrentChapter">Current chapter</label>'+
+       '<form class="chapter-quick-form" id="chapterQuickForm"><input id="detailCurrentChapter" type="number" min="0" step="1"'+(book.chapterCount!=null?' max="'+book.chapterCount+'"':'')+' value="'+esc(book.currentChapter??'')+'" placeholder="Not set"><button class="btn" type="submit">Save progress</button><span id="chapterFeedback" role="status"></span></form></div>')+'</section>';
+}
+function saveCurrentChapter(id,raw){
+  const book=books.find(b=>b.id===id);
+  if(!book)return 'Book no longer exists.';
+  if(book.status==='Finished')return 'This book is finished. Change its status to edit progress.';
+  const value=normalizeReadingCount(raw,0);
+  if(raw!==''&&value===null)return 'Enter a whole chapter number of 0 or more.';
+  if(value!==null&&book.chapterCount!=null&&value>book.chapterCount)return 'Current chapter cannot exceed total chapters.';
+  if((book.currentChapter??null)===value)return 'Progress is already saved.';
+  book.currentChapter=value;localSave(true);render();return 'Progress saved.';
+}
+function showDetails(id,random=false){const b=books.find(x=>x.id===id);if(!b)return;const c=$('detailContent');c.innerHTML=`<h2>${esc(b.title)}</h2><p>${esc(b.author||'Unknown author')}</p><p class="muted">${esc(b.shelf)} · ${esc(b.type)} · ${esc(b.status)}${b.series?' · '+esc(b.series):''}${b.volume?' · Volume '+esc(b.volume):''}</p>${readingDetailsMarkup(b)}<h3>Summary</h3><p class="detail-summary" id="detailSummary">${esc(b.summary||'No summary saved yet.')}</p><p id="lookupStatus" role="status"></p>`;$('chapterQuickForm')?.addEventListener('submit',e=>{e.preventDefault();$('chapterFeedback').textContent=saveCurrentChapter(id,$('detailCurrentChapter').value)});const links=document.createElement('p');const a=document.createElement('a');const hasLink=/^https?:\/\//i.test(b.link);a.textContent=hasLink?'Further reading':'Find further reading';a.href=hasLink?b.link:'https://www.google.com/search?q='+encodeURIComponent(b.title+' '+(b.author||'')+' book');a.target='_blank';a.rel='noopener noreferrer';links.append(a);c.append(links);const row=document.createElement('div');row.className='actions';row.append(detailButton(b.favorite?'Remove favorite':'♥ Add favorite',()=>{b.favorite=!b.favorite;localSave();render();showDetails(id,random)}),detailButton('Find summary',()=>lookupSummary(b)),detailButton('Edit',()=>{closeDetails();openModal(id)}));if(random)row.append(detailButton('Surprise me again',randomReread));row.append(detailButton('Close',closeDetails));c.append(row);$('detailOverlay').classList.add('show')}
 async function lookupSummary(b){const status=$('lookupStatus');status.textContent='Searching Google Books…';try{const r=await fetch('https://www.googleapis.com/books/v1/volumes?q='+encodeURIComponent('intitle:'+b.title+(b.author?' inauthor:'+b.author:''))+'&maxResults=5');if(!r.ok)throw Error('Search unavailable ('+r.status+')');const data=await r.json();const matches=(data.items||[]).filter(x=>x.volumeInfo?.description);if(!matches.length){status.textContent='No summary found. You can add one manually.';return}status.textContent='Choose a matching edition:';for(const x of matches){const v=x.volumeInfo;status.append(document.createElement('br'),detailButton(v.title+' — '+(v.authors||[]).join(', '),()=>{if(!books.includes(b))return;b.summary=v.description;b.link=v.infoLink||b.link;localSave();showDetails(b.id)}))}}catch(e){status.textContent=e.message}}
 function showCollection(kind){const c=$('detailContent');const list=books.filter(b=>kind!=='favorites'||b.favorite).sort((a,b)=>a.title.localeCompare(b.title,'en',{numeric:true,sensitivity:'base'}));c.innerHTML=`<h2>${kind==='favorites'?'Favorite books':'All books · A–Z'}</h2><p class="muted">${list.length} entries</p>`;for(const b of list){const btn=detailButton(b.title+' — '+(b.author||'Unknown author'),()=>showDetails(b.id));btn.classList.add('collection-row');c.append(btn)}c.append(detailButton('Close',closeDetails));$('detailOverlay').classList.add('show')}
 function randomReread(){const pool=books.filter(b=>b.status==='Finished');if(!pool.length){alert('Mark books as Finished to use Random Reread.');return}let available=pool.filter(b=>!rereadSeen.has(b.id));if(!available.length){rereadSeen.clear();available=pool}const b=available[Math.floor(Math.random()*available.length)];rereadSeen.add(b.id);showDetails(b.id,true)}
@@ -782,7 +1042,7 @@ restoreLocal();
 updateSelects();
 render();
 updateSyncUI();
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('settingsOverlay').classList.contains('show'))closeSettingsPanel();else if($('syncOverlay').classList.contains('show'))closeSyncPanel()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('importReviewOverlay').classList.contains('show'))closeImportReview();else if($('settingsOverlay').classList.contains('show'))closeSettingsPanel();else if($('syncOverlay').classList.contains('show'))closeSyncPanel()}});
 window.addEventListener('online',()=>syncNow(false));
 window.addEventListener('focus',()=>syncNow(false));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden) syncNow(false)});
